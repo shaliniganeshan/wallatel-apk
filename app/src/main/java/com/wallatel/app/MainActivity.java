@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        s.setTextZoom(100);   // keep the layout steady when the phone uses a large font size
 
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
@@ -176,7 +177,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "0.0"; }
+        public String version() { return "0.1"; }
 
         @JavascriptInterface
         public boolean saveFile(String fileName, String content, String mime) {

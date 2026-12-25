@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Build;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -41,8 +42,15 @@ public final class Reminders {
                 JSONObject o = list.getJSONObject(i);
                 long at = o.optLong("at", 0);
                 if (at <= now) continue;
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at,
-                        pending(c, n, o.optString("title", "Wallatel"), o.optString("body", "")));
+                PendingIntent pi = pending(c, n, o.optString("title", "Wallatel"), o.optString("body", ""));
+                boolean exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
+                try {
+                    // Exact alarms arrive on time even when the phone is idle.
+                    if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+                    else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+                } catch (SecurityException e) {
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+                }
                 n++;
             }
         } catch (Exception ignored) { }

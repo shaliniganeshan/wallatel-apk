@@ -482,6 +482,13 @@ function openSheet(kind,id){const c=SH[kind];if(!c)return;let item=null;if(!c.on
  if(['ins','due','income'].includes(kind)&&item)draft.next=item.next||nextDate(item);
  sheet={kind,id:item?.id,isNew:!c.one&&!item,draft,orig:c.one?null:JSON.stringify(item)};renderSheet();$('#sheetwrap').hidden=false;setTimeout(()=>$('#sheet input')?.focus(),60)}
 function nextDate(it){const st=FREQ[it.freq];let m=+it.month||1;const d=+it.day||1;if(st){let x=new Date(CY,m-1,d);while(x<T0){m+=st;x=new Date(CY,m-1,d)}return ds(x)}return ds(new Date(+it.year||CY,m-1,d))}
+function sheetExtra(kind,draft,c){ let extra='';
+ if(kind==='cash')extra=`<div class="pills">${c.chips.map(([l,d])=>`<button class="pill" data-chip="${d}">${l}</button>`).join('')}</div><div class="kv" style="background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px"><span class="mute">Net worth after saving</span><b id="sheetnw"></b></div>`;
+ if(kind==='gold')extra=`<div class="kv" style="background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px"><span class="mute">Your gold is worth</span><b>${inr((+draft.goldG||0)*(+draft.goldP||0))}</b></div>`;
+ if(kind==='loan'&&draft.repay==='yearly'&&+draft.amount)extra=`<div class="soft" style="font-size:14px">Interest about ${inr((+draft.bal>0?+draft.bal:+draft.amount)*(+draft.rate||0)/100)} a year. Anything extra you pay cuts the principal, so next year’s interest is lower.</div>`;
+ else if(kind==='loan'&&+draft.amount&&+draft.total)extra=`<div class="soft" style="font-size:14px">EMI ${inr(+draft.emi>0?+draft.emi:autoEmi(draft))} a month · ${draft.start?`last EMI ${sd(ds(new Date(pd(draft.start).getFullYear(),pd(draft.start).getMonth()+(+draft.total)-1,pd(draft.start).getDate())))} ${pd(draft.start).getFullYear()+Math.floor((pd(draft.start).getMonth()+(+draft.total)-1)/12)}`:''}</div>`;
+ return extra}
+function updateExtra(){if(!sheet)return;const{kind,draft}=sheet,c=SH[kind],box=$('#sheetextra');if(box)box.innerHTML=sheetExtra(kind,draft,c);if(kind==='loan'){const e=$('#sheet [data-sf="emi"]');if(e)e.placeholder=inr(autoEmi(draft))}if(kind==='cash'){const nw=worth().net-(+S.cash||0)+(+draft.cash||0),e=$('#sheetnw');if(e){e.textContent=inr(nw);e.className=nw>=worth().net?'good':'bad'}}}
 function renderSheet(){const{kind,draft,isNew}=sheet,c=SH[kind];
  const hide=kind==='loan'?(draft.repay==='yearly'?['start','total','emi','pre']:['due']):kind==='card'?(+draft.dueDay?['days']:['stmtDay']):[];
  const fld=([k,l,ty,opts])=>{if(hide.includes(k))return'';const v=draft[k]??'';
@@ -490,13 +497,9 @@ function renderSheet(){const{kind,draft,isNew}=sheet,c=SH[kind];
   if(ty==='efacct')return`<label class="fl">${l}<select data-sf="${k}"><option value="sep" ${v==='sep'?'selected':''}>Separate (FD, cash, other)</option>${S.accounts.map(a=>`<option value="${esc(a.id)}" ${a.id===v?'selected':''}>${esc(a.name)} account</option>`).join('')}</select></label>`;
   const big=['cash','cur','value','amount','salary'].includes(k)&&c.f.length<=4;
   return`<label class="fl ${big?'big':''}">${l}<input data-sf="${k}" type="${ty==='num'?'number':ty==='date'?'date':'text'}" ${ty==='num'?'inputmode="decimal" step="any"':''} value="${esc(v)}" ${kind==='loan'&&k==='emi'?`placeholder="${inr(autoEmi(draft))}"`:''}></label>`};
- let extra='';
- if(kind==='cash')extra=`<div class="pills">${c.chips.map(([l,d])=>`<button class="pill" data-chip="${d}">${l}</button>`).join('')}</div><div class="kv" style="background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px"><span class="mute">Net worth after saving</span><b id="sheetnw"></b></div>`;
- if(kind==='gold')extra=`<div class="kv" style="background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px"><span class="mute">Your gold is worth</span><b>${inr((+draft.goldG||0)*(+draft.goldP||0))}</b></div>`;
- if(kind==='loan'&&draft.repay==='yearly'&&+draft.amount)extra=`<div class="soft" style="font-size:14px">Interest about ${inr((+draft.bal>0?+draft.bal:+draft.amount)*(+draft.rate||0)/100)} a year. Anything extra you pay cuts the principal, so next year’s interest is lower.</div>`;
- else if(kind==='loan'&&+draft.amount&&+draft.total)extra=`<div class="soft" style="font-size:14px">EMI ${inr(+draft.emi>0?+draft.emi:autoEmi(draft))} a month · ${draft.start?`last EMI ${sd(ds(new Date(pd(draft.start).getFullYear(),pd(draft.start).getMonth()+(+draft.total)-1,pd(draft.start).getDate())))} ${pd(draft.start).getFullYear()+Math.floor((pd(draft.start).getMonth()+(+draft.total)-1)/12)}`:''}</div>`;
+ const extra=sheetExtra(kind,draft,c);
  $('#sheet').innerHTML=`<span class="grab"></span><div class="kv" style="align-items:center"><h2 id="sheettitle" style="font-size:21px">${isNew?'Add ':''}${c.t}</h2><button class="back" data-act="closesheet" aria-label="Close" style="width:40px;height:40px">${ICON.x}</button></div>${c.note?`<p class="mute" style="margin:0;font-size:14px">${c.note}</p>`:''}
- ${c.f.map(fld).join('')}${extra}
+ ${c.f.map(fld).join('')}<div id="sheetextra" style="display:flex;flex-direction:column;gap:14px">${extra}</div>
  <div class="two" style="grid-template-columns:${isNew||c.one?'1fr 2fr':'1fr 2fr'}">${!isNew&&!c.one?'<button class="btn ghost" data-act="delsheet" style="color:var(--bad)">Delete</button>':'<button class="btn ghost" data-act="closesheet">Cancel</button>'}<button class="btn" data-act="savesheet">Save</button></div>`;
  if(kind==='cash'){const nw=worth().net-(+S.cash||0)+(+draft.cash||0),e=$('#sheetnw');e.textContent=inr(nw);e.className=nw>=worth().net?'good':'bad'}}
 function closeSheet(){$('#sheetwrap').hidden=true;sheet=null}
@@ -679,13 +682,15 @@ document.addEventListener('click',async e=>{
  if(a==='wiznext'){if(step>=8){S.setupDone=true;touched();save();step=-1;location.hash='#home';renderAll();toast('All set. Here’s your month.');return}step++;save();renderSetup();scrollTo(0,0);return}
 });
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.sf&&sheet){sheet.draft[d.sf]=t.value;if(['cash','goldG','goldP','amount','total','emi','start','rate','bal','dueDay'].includes(d.sf)){const pos=t.selectionStart;renderSheet();const n=$(`#sheet [data-sf="${d.sf}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}}return}
- if(d.gi){S.goal=S.goal||{};S.goal[d.gi]=t.type==='number'||t.tagName==='SELECT'?(t.value===''?'':+t.value):t.value;save();if(t.tagName==='SELECT'){renderGoals()}else{clearTimeout(gt);gt=setTimeout(()=>{const id=t.dataset.gi,pos=t.selectionStart;renderGoals();const n=$(`[data-gi="${id}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}},500)}return}
+ if(d.sf&&sheet){sheet.draft[d.sf]=t.value;updateExtra();return}
+ if(d.gi){S.goal=S.goal||{};S.goal[d.gi]=t.type==='number'||t.tagName==='SELECT'?(t.value===''?'':+t.value):t.value;save();if(t.tagName==='SELECT')renderGoals();return}
  if(d.wz){touched();const v=t.type==='number'?(t.value===''?'':+t.value):t.value;if(d.wz==='acct0'){const a=acc(S.salAcct)||S.accounts[0];if(a)a.name=v||'Main account'}else S[d.wz]=v;save();return}
  if(d.bamt||d.bday){const n=S.needs.find(x=>x.id===(d.bamt||d.bday));if(!n)return;if(d.bamt)n.amt=+t.value||0;else n.day=+t.value||0;save();return}
 });
 let gt=0;
 document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
+ if(d.gi&&t.tagName!=='SELECT'){renderGoals();return}
+ if(d.sf==='dueDay'&&sheet){renderSheet();return}
  if(d.rem||d.remv){S.rem=Object.assign({},RT());if(d.rem)S.rem[d.rem]=t.checked?1:0;else S.rem[d.remv]=+t.value;save();return}
  if(t.id==='importfile'||t.id==='importfile2'){const f=t.files[0];if(!f)return;const msg=importJSON(await f.text());if(msg){const el=$('#datamsg')||$('#setupmsg');if(el)el.textContent=msg;toast(msg)}t.value='';return}
 });

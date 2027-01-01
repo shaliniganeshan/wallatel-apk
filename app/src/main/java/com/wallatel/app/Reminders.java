@@ -32,7 +32,7 @@ public final class Reminders {
         if (am == null) return;
 
         int old = p.getInt("count", 0);
-        for (int i = 0; i < old; i++) am.cancel(pending(c, i, null, null));
+        for (int i = 0; i < old; i++) am.cancel(pending(c, i, null, null, null));
 
         int n = 0;
         try {
@@ -42,7 +42,7 @@ public final class Reminders {
                 JSONObject o = list.getJSONObject(i);
                 long at = o.optLong("at", 0);
                 if (at <= now) continue;
-                PendingIntent pi = pending(c, n, o.optString("title", "Wallatel"), o.optString("body", ""));
+                PendingIntent pi = pending(c, n, o.optString("title", "Wallatel"), o.optString("body", ""), o.optString("open", ""));
                 boolean exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
                 try {
                     // Exact alarms arrive on time even when the phone is idle.
@@ -57,7 +57,7 @@ public final class Reminders {
         p.edit().putInt("count", n).apply();
     }
 
-    private static PendingIntent pending(Context c, int i, String title, String body) {
+    private static PendingIntent pending(Context c, int i, String title, String body, String open) {
         Intent in = new Intent(c, ReminderReceiver.class);
         in.setAction("com.wallatel.REMIND");
         in.setData(Uri.parse("wallatel://reminder/" + i));
@@ -65,6 +65,7 @@ public final class Reminders {
             in.putExtra("title", title);
             in.putExtra("body", body);
             in.putExtra("id", i);
+            in.putExtra("open", open);
         }
         return PendingIntent.getBroadcast(c, i, in,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

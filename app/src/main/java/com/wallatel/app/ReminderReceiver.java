@@ -8,7 +8,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/** Shows one reminder notification. Tapping it opens Wallatel. */
+/** Shows one reminder notification. Tapping it opens Wallatel on the right screen. */
 public class ReminderReceiver extends BroadcastReceiver {
 
     static final String CHANNEL = "reminders";
@@ -25,7 +25,10 @@ public class ReminderReceiver extends BroadcastReceiver {
 
         Intent open = new Intent(c, MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent tap = PendingIntent.getActivity(c, 0, open,
+        String screen = in.getStringExtra("open");
+        if (screen != null && !screen.isEmpty()) open.putExtra("open", screen);
+        int id = in.getIntExtra("id", 0);
+        PendingIntent tap = PendingIntent.getActivity(c, 2000 + id, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         String title = in.getStringExtra("title");
@@ -42,7 +45,7 @@ public class ReminderReceiver extends BroadcastReceiver {
                 .setContentIntent(tap)
                 .build();
         try {
-            nm.notify(1000 + in.getIntExtra("id", 0), n);
+            nm.notify(1000 + id, n);
         } catch (SecurityException ignored) { }
     }
 }

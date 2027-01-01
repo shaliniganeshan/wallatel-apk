@@ -39,6 +39,21 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private boolean askedNotifications = false;
 
+    /** Screens a notification may open: "#start" for salary day, "#checklist" for payments. */
+    private static String screenFrom(Intent in) {
+        String s = in == null ? null : in.getStringExtra("open");
+        if ("start".equals(s) || "checklist".equals(s) || "card".equals(s) || "goals".equals(s)) return "#" + s;
+        return "";
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String h = screenFrom(intent);
+        if (web != null && !h.isEmpty()) web.evaluateJavascript("location.hash='" + h + "'", null);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -93,7 +108,7 @@ public class MainActivity extends Activity {
         });
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl(START_URL);
+        else web.loadUrl(START_URL + screenFrom(getIntent()));
 
         Reminders.scheduleAll(this);
     }

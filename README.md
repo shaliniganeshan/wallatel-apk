@@ -11,6 +11,16 @@ What the Android app adds:
 - **Send reminder** to a friend who owes you, straight to WhatsApp or SMS.
 - **Backup** saved to your phone's Downloads folder, and **Restore** from it (Setup → Backup).
 
+## What's new in version 0.2
+
+- Simpler screens: Home, Checklist, Wealth, Goals, Me.
+- Salary day: the notification asks "got your salary?" and tapping it opens this month's plan. Press Start budget to get the checklist.
+- Checklist for EMIs, card payments, bills, cash and savings. If something isn't ticked, you get a "Paid it?" reminder the next evening.
+- Net worth = what you own − what you owe. Land, vehicle, gold (pledged gold still counts), cash and bank each have an edit button.
+- Loans chart shows them shrinking. Gold loans where you pay interest once a year are supported.
+- Credit card: "I swiped my card" adds the spend and shows when to pay.
+- Setup: simple questions, or import a settings JSON file.
+
 ## Build the APK free on GitHub (no software to install)
 
 1. Sign in at https://github.com on a computer.

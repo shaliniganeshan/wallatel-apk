@@ -613,7 +613,7 @@ const SH={
  due:{t:'Other due',list:'dues',f:[['name','Name','text'],['kind','Type','pills',['School fees','Tax','Subscription','Maintenance','Other']],['amt','Amount ₹','num'],['freq','How often','pills',FQ],['next','Next due date','date'],['acct','Paid from','acct']],b:()=>({name:'',kind:'School fees',amt:'',freq:'yearly',next:todayStr,acct:a0()})},
  invest:{t:'Investment',list:'invest',f:[['name','Name','text'],['kind','Type','pills',IK],['amt','Monthly amount ₹ (0 if one-time)','num'],['day','Debit day','num'],['invested','Put in so far ₹','num'],['value','Worth today ₹','num'],['acct','Paid from','acct']],b:()=>({name:'',kind:'Mutual fund SIP',amt:'',day:7,invested:'',value:'',acct:a0()})},
  income:{t:'Other income',list:'incomes',f:[['name','Income name','text'],['amt','Amount ₹','num'],['freq','How often','pills',FQ],['next','Next date','date'],['acct','Goes into','acct']],b:()=>({name:'',amt:'',freq:'monthly',next:todayStr,acct:a0()})},
- asset:{t:'Something you own',list:'assets',f:[['name','Name','text'],['type','Type','pills',['Land','House','Vehicle','Other']],['value','Worth today ₹','num']],b:()=>({name:'',type:'Land',value:''})},
+ asset:{t:'Something you own',list:'assets',links:1,f:[['name','Name','text'],['type','Type','pills',['Land','House','Vehicle','Other']],['value','Worth today ₹','num']],b:()=>({name:'',type:'Land',value:''})},
  salary:{t:'Salary',one:1,f:[['salary','Monthly salary (in hand) ₹','num'],['payDay','Credited on day','num'],['salAcct','Into account','acct']]},
  gold:{t:'Gold you hold',one:1,f:[['goldG','Grams','num'],['goldP','Today’s price per gram ₹','num']],note:'Gold pledged for a gold loan is still yours: count all of it here.'},
  cash:{t:'Cash in hand',one:1,f:[['cash','How much cash do you have now? ₹','num']],chips:[['− ₹500',-500],['− ₹2,000',-2000],['+ ₹2,000',2000],['Withdrew ₹5,000',5000]]},
@@ -654,7 +654,7 @@ function renderSheet(){const{kind,draft,isNew}=sheet,c=SH[kind];
   const big=['cash','cur','value','amount','salary'].includes(k)&&c.f.length<=4;
   return`<label class="fl ${big?'big':''}">${l}<input data-sf="${k}" type="${ty==='num'?'number':ty==='date'?'date':ty==='month'?'month':'text'}" ${ty==='num'?'inputmode="decimal" step="any"':''} value="${esc(v)}" ${kind==='loan'&&k==='emi'?`placeholder="${inr(autoEmi(draft))}"`:''}></label>`};
  const extra=sheetExtra(kind,draft,c);
- $('#sheet').innerHTML=`<span class="grab"></span><div class="kv" style="align-items:center"><h2 id="sheettitle" style="font-size:21px">${isNew?'Add ':''}${c.t}</h2><button class="back" data-act="closesheet" aria-label="Close" style="width:40px;height:40px">${ICON.x}</button></div>${c.note?`<p class="mute" style="margin:0;font-size:14px">${c.note}</p>`:''}
+ $('#sheet').innerHTML=`<span class="grab"></span><div class="kv" style="align-items:center"><h2 id="sheettitle" style="font-size:21px">${isNew?'Add '+c.t[0].toLowerCase()+c.t.slice(1):c.t}</h2><button class="back" data-act="closesheet" aria-label="Close" style="width:40px;height:40px">${ICON.x}</button></div>${c.note?`<p class="mute" style="margin:0;font-size:14px">${c.note}</p>`:''}${c.links&&isNew?`<div class="soft" style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px">Adding PF, RD, digital gold or gold?</span><div class="pills"><button class="pill" data-sheet="pf">PF</button><button class="pill" data-sheet="rd">RD</button><button class="pill" data-sheet="invest">Digital gold / SIP</button><button class="pill" data-sheet="gold">Gold</button></div></div>`:''}
  ${c.f.map(fld).join('')}<div id="sheetextra" style="display:flex;flex-direction:column;gap:14px">${extra}</div>
  <div class="two" style="grid-template-columns:${isNew||c.one?'1fr 2fr':'1fr 2fr'}">${!isNew&&!c.one?'<button class="btn ghost" data-act="delsheet" style="color:var(--bad)">Delete</button>':'<button class="btn ghost" data-act="closesheet">Cancel</button>'}<button class="btn" data-act="savesheet">Save</button></div>`;
  if(kind==='cash'){const nw=worth().net-(+S.cash||0)+(+draft.cash||0),e=$('#sheetnw');e.textContent=inr(nw);e.className=nw>=worth().net?'good':'bad'}}
@@ -811,7 +811,7 @@ function toast(m,u){$('#tmsg').textContent=m;undoFn=u||null;$('#undo').hidden=!u
 const touched=()=>{if(S.sample)S.sample=false};
 
 document.addEventListener('click',async e=>{
- const t=e.target.closest('button,[data-sheet]');if(!t)return;const d=t.dataset;
+ let t=e.target.closest('button,[data-sheet]');if(!t){const li=e.target.closest('.li');const ed=li&&li.querySelector('.ed');if(ed){ed.click();return}return}const d=t.dataset;
  if(t.id==='undo'){undoFn?.();undoFn=null;$('#toast').classList.remove('on');return}
  if(d.sheet){e.preventDefault();openSheet(d.sheet,d.id);return}
  if(d.go){if(d.open)openMe=d.open;if(d.grow)growTab=d.grow;if(location.hash===d.go)renderAll();location.hash=d.go;return}

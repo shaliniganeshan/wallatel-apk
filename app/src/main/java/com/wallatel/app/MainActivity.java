@@ -39,10 +39,11 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private boolean askedNotifications = false;
 
-    /** Screens a notification may open: "#start" for salary day, "#checklist" for payments. */
+    /** Screens a notification may open: "#start" for salary day, "#checklist" for payments, "#grow" for the PF check. */
     private static String screenFrom(Intent in) {
         String s = in == null ? null : in.getStringExtra("open");
-        if ("start".equals(s) || "checklist".equals(s) || "card".equals(s) || "goals".equals(s)) return "#" + s;
+        if ("start".equals(s) || "checklist".equals(s) || "card".equals(s) || "goals".equals(s)
+                || "grow".equals(s) || "plan".equals(s) || "lumps".equals(s)) return "#" + s;
         return "";
     }
 

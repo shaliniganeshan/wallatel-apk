@@ -11,6 +11,17 @@ What the Android app adds:
 - **Send reminder** to a friend who owes you, straight to WhatsApp or SMS.
 - **Backup** saved to your phone's Downloads folder, and **Restore** from it (Setup → Backup).
 
+## What's new in version 0.3
+
+- Which loan first: Snowball (smallest first), Avalanche (highest interest first) or your own order, with the debt-free date and interest for each.
+- A loan can be locked for extra payments until a date (for example a personal loan after 12 EMIs). Until then the extra goes to the next loan.
+- Big one-time payments (PF, bond, RD, bonus) in a month, split across loans in your order.
+- Ticking an extra payment really lowers the loan. Gold loans: pay principal any month, and the yearly interest is worked out on what's left. When a loan closes you see it on Home.
+- PF grows every month by itself, with an editable interest rate and a PF check on the 10th ("Was ₹10,000 added?"). Warns if a planned PF withdrawal is more than you can take.
+- RD: value today and maturity amount. Each installment is in the checklist.
+- Emergency fund can be "My gold": only gold not pledged for a loan counts, and there's no monthly top-up.
+- Reminders a day before for every must-pay, digital gold, RD and big payments, with "add ₹X to HDFC" if the account is short.
+
 ## What's new in version 0.2
 
 - Simpler screens: Home, Checklist, Wealth, Goals, Me.

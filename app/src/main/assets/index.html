@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="0.2">
+<meta name="version" content="0.3">
 <title>Wallatel</title>
 <meta name="claude:search" content="Wallatel is a calm personal money app for salary earners. It starts each month's budget on salary day, gives a tap-to-tick checklist of EMIs, card dues, bills and cash withdrawals, shows net worth as what you own minus what you owe, charts loans shrinking, tracks credit card spends with due dates, and shows when a goal like becoming debt-free will be reached. Setup is step by step with pills, or by importing a JSON file.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,6 +90,7 @@ button{cursor:pointer}
   <a class="soft" href="#checklist" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;text-decoration:none;color:var(--ink)"><div class="kv"><b style="font-size:16px">This month’s checklist</b><span style="color:var(--ac);font-weight:600" id="h-prog"></span></div><div class="bar" style="background:var(--card)"><i id="h-bar" style="background:var(--ac2)"></i></div></a>
   <div class="sec"><h2>Coming up</h2><a class="link" href="#checklist">See all</a></div>
   <div id="h-due" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div id="h-closed"></div>
   <div class="tiles" id="h-tiles"></div>
   <p class="mute" id="samplenote" style="font-size:13px;margin:16px 0 0" hidden>You’re looking at example numbers. Go to Me → Start fresh to add your own.</p>
 </section>
@@ -124,6 +125,18 @@ button{cursor:pointer}
   <div id="g-body"></div>
 </section>
 
+<section class="view" id="v-plan">
+  <div class="top" style="justify-content:flex-start"><a class="back" href="#goals" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Which loan first?</h1></div>
+  <div id="p-body"></div>
+</section>
+<section class="view" id="v-lumps">
+  <div class="top" style="justify-content:flex-start"><a class="back" href="#plan" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><h1>Big payments</h1><small>PF, bond, RD, bonus · each goes to the next loan in your order</small></div></div>
+  <div id="b-body"></div>
+</section>
+<section class="view" id="v-grow">
+  <div class="top" style="justify-content:flex-start"><a class="back" href="#wealth" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><h1>PF &amp; RD</h1><small>They grow every month by themselves</small></div></div>
+  <div id="g2-body"></div>
+</section>
 <section class="view" id="v-summary">
   <div class="top" style="justify-content:flex-start"><a class="back" href="#home" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><small>Month-end summary</small><h1 id="s-title"></h1></div></div>
   <div id="s-body"></div>
@@ -132,7 +145,7 @@ button{cursor:pointer}
 <section class="view" id="v-me">
   <div class="top"><h1>Me</h1></div>
   <div id="m-body"></div>
-  <p class="mute" style="font-size:13px;margin-top:24px" id="ver">Wallatel · Version 0.2</p>
+  <p class="mute" style="font-size:13px;margin-top:24px" id="ver">Wallatel · Version 0.3</p>
 </section>
 
 <section class="view" id="v-setup">
@@ -143,8 +156,8 @@ button{cursor:pointer}
 <nav class="tabs" id="tabs">
   <a href="#home" data-t="home start summary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a href="#checklist" data-t="checklist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Checklist</a>
-  <a href="#wealth" data-t="wealth loans card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/></svg>Wealth</a>
-  <a href="#goals" data-t="goals"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Goals</a>
+  <a href="#wealth" data-t="wealth loans card grow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/></svg>Wealth</a>
+  <a href="#goals" data-t="goals plan lumps"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Goals</a>
   <a href="#me" data-t="me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</a>
 </nav>
 
@@ -157,8 +170,8 @@ button{cursor:pointer}
 .fl input:focus{border-color:var(--ac)}
 .big input{min-height:60px;font-size:26px;font-weight:700}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;font-size:15px;display:none;gap:12px;align-items:center;max-width:92vw}
-#toast.on{display:flex}#toast button{background:var(--bg);color:var(--ink);border:0;border-radius:10px;min-height:34px;padding:0 10px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px)!important;box-sizing:border-box;z-index:30;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;font-size:15px;display:none;gap:12px;align-items:center;max-width:92vw}
+#toast.on{display:flex}#tmsg{flex:1}#toast button{flex:none;background:var(--bg);color:var(--ink);border:0;border-radius:10px;min-height:34px;padding:0 10px;font-weight:600}
 </style>
 <div id="sheetwrap" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle"></div></div>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo" hidden>Undo</button></div>
@@ -193,7 +206,7 @@ const FQ=[['monthly','Monthly'],['every 2 months','Every 2 months'],['quarterly'
 const FQI=FQ.filter(f=>['monthly','quarterly','half-yearly','yearly'].includes(f[0]));
 const INSK=['Health','Term life','LIC / life','Vehicle','Home','Other insurance'];
 const isIns=k=>INSK.includes(k)||/insurance|health|life|vehicle|medical|lic/i.test(k||'');
-const IK=['Mutual fund SIP','Stocks','Gold scheme','RD','FD','PPF / NPS','Other'];
+const IK=['Mutual fund SIP','Digital gold','Stocks','Gold scheme','FD','PPF / NPS','Other'];
 
 function SAMPLE(){
  const a1=uid(),a2=uid(),a3=uid(),c1=uid(),y=CY,m=CM;
@@ -214,10 +227,10 @@ function SAMPLE(){
  tx(1,a1,117000,'Salary','Salary');[[5,-12513,'EMI','Car loan EMI'],[10,-21460,'EMI','Personal loan EMI'],[15,-13843,'EMI','Gold loan EMI'],[4,-8900,'Groceries','Groceries'],[9,-2600,'Food & dining','Swiggy, Zomato'],[18,-2500,'Food & dining','Dinner out'],[12,-3600,'Fuel','Fuel'],[3,-3000,'Bills','Electricity, phone'],[21,-4700,'Shopping','Amazon'],[16,-372,'Bank charges','SMS and card fees'],[11,-648,'Subscriptions','Autopay: 3 apps']].forEach(([d,a,c,n])=>tx(d,a1,a,c,n));
  S.paid[pk]={};
  return S}
-function EMPTY(){const a=uid();return{v:4,setupDone:false,salary:0,payDay:1,salAcct:a,rule:'debt-first',payFirstPct:20,efBalance:0,efAcct:'sep',efDay:3,debtStrategy:'avalanche',debtExtra:'',accent:'orange',lastReview:todayStr,accounts:[{id:a,name:'Main account',type:'Savings',bal0:0,from:todayStr,low:0}],loans:[],cards:[],ccSp:[],needs:[],dues:[],invest:[],incomes:[],goldG:0,goldP:0,cash:0,cashAt:'',assets:[],txns:[],paid:{},started:{},catMap:{},rem:{},goal:{type:'debt',opt:2},lends:[]}}
+function EMPTY(){const a=uid();return{v:4,setupDone:false,salary:0,payDay:1,salAcct:a,rule:'debt-first',payFirstPct:20,efBalance:0,efAcct:'sep',efDay:3,debtStrategy:'avalanche',debtExtra:'',accent:'orange',lastReview:todayStr,accounts:[{id:a,name:'Main account',type:'Savings',bal0:0,from:todayStr,low:0}],loans:[],cards:[],ccSp:[],needs:[],dues:[],invest:[],incomes:[],goldG:0,goldP:0,cash:0,cashAt:'',assets:[],txns:[],paid:{},started:{},catMap:{},rem:{},goal:{type:'debt',opt:2},lends:[],lumps:[],rds:[],debtOrder:[],pfOk:{},pfNo:{}}}
 function fix(s){
  const b=EMPTY();const had=s&&Array.isArray(s.accounts)&&s.accounts.length;const old=s&&(!s.v||s.v<4);s=Object.assign(b,s||{});
- for(const k of['loans','cards','ccSp','needs','dues','invest','incomes','assets','txns','lends','accounts'])if(!Array.isArray(s[k]))s[k]=[];
+ for(const k of['loans','cards','ccSp','needs','dues','invest','incomes','assets','txns','lends','accounts','lumps','rds','debtOrder'])if(!Array.isArray(s[k]))s[k]=[];
  if(!had){s.accounts=b.accounts;s.salAcct=b.accounts[0].id}
  const a0=s.accounts[0].id;
  s.loans=s.loans.filter(l=>{if(l.kind==='Credit card'){s.cards.push({id:l.id,name:l.name||'Credit card',days:45,fee:500,rate:+l.rate||42,limit:'',acct:l.acct});return false}if(!l.total&&!l.amount){l.total=+l.months||0;l.amount=+l.bal||0;l.bal='';l.start=ds(new Date(CY,CM-1,+l.day||5))}return true});
@@ -229,7 +242,8 @@ function fix(s){
  for(const k of['loans','invest','dues','incomes','cards'])s[k].forEach(x=>{if(!x.acct)x.acct=a0});
  s.paid=s.paid||{};s.started=s.started||{};s.rem=s.rem||{};s.goal=s.goal||{type:'debt',opt:2};s.catMap=s.catMap||{};
  if(old)s.setupDone=!!(s.salary||s.loans.length||s.txns.length);
- s.v=4;return s}
+ s.pfOk=s.pfOk||{};s.pfNo=s.pfNo||{};s.loans.forEach(l=>{if(!l.prepay)l.prepay='any';if(!Array.isArray(l.prepaid))l.prepaid=[]});
+ s.v=5;return s}
 
 let S;try{S=JSON.parse(localStorage.getItem('wallatel'))}catch(e){}
 S=S?fix(S):EMPTY();
@@ -248,33 +262,81 @@ const modeOf=l=>l.pre||(l.kind==='Gold loan'?'Lower EMI':'Shorter tenure');
 function runOff(b,r,e){let i=0,k=0;if(b<=0)return{m:0,int:0};if(e<=b*r)return{m:Infinity,int:Infinity};while(b>0.5&&k<720){const t=b*r;i+=t;b=b+t-e;k++}return{m:k,int:i}}
 const autoEmi=l=>amort(+l.amount||0,(+l.rate||0)/1200,+l.total||0);
 function balAfter(l,k){const r=(+l.rate||0)/1200,P=+l.amount||0,e=+l.emi>0?+l.emi:autoEmi(l);return Math.max(0,r?P*(1+r)**k-e*((1+r)**k-1)/r:P-e*k)}
-function nextYearly(l){if(!l.due)return null;let d=pd(l.due);while(d<T0)d=new Date(d.getFullYear()+1,d.getMonth(),d.getDate());return d}
+function nextYearly(l,from){if(!l.due)return null;from=from||T0;let d=pd(l.due);while(d<from)d=new Date(d.getFullYear()+1,d.getMonth(),d.getDate());return d}
+const monIdx=d=>{const x=typeof d==='string'?pd(d):d;return(x.getFullYear()-CY)*12+x.getMonth()-(CM-1)};
+const preps=l=>Array.isArray(l.prepaid)?l.prepaid:[];
+const thisMonthPre=l=>sum(preps(l).filter(p=>String(p.date).startsWith(mk(CY,CM))).map(p=>p.amt));
 function ls(l){
- if(l.repay==='yearly'){const r=(+l.rate||0)/1200,bal=+l.bal>0?+l.bal:+l.amount||0,due=nextYearly(l),left=due?mDiff(T0,due)+1:12;return{emi:bal*r,yearly:bal*(+l.rate||0)/100,done:0,n:left,left:bal>0?Math.max(1,left):0,bal,est:false,end:due,start:null,r,day:due?due.getDate():1,mode:'Yearly interest',io:true,due}}
+ if(l.repay==='yearly'){
+  const rt=+l.rate||0,r=rt/1200,base=+l.bal>0?+l.bal:+l.amount||0,P=preps(l).map(p=>({d:pd(p.date),a:+p.amt||0})).sort((a,b)=>a.d-b.d);
+  const bal=Math.max(0,base-sum(P.map(p=>p.a))),closed=bal<=0.5;
+  const from=closed&&l.closedAt?pd(l.closedAt):T0,due=nextYearly(l,from);
+  let yearly=0;if(due){const st=new Date(due.getFullYear()-1,due.getMonth(),due.getDate());let b=base-sum(P.filter(p=>p.d<st).map(p=>p.a)),t=st;
+   for(const p of P.filter(p=>p.d>=st&&p.d<due)){yearly+=Math.max(0,b)*rt/100*(p.d-t)/864e5/365;b-=p.a;t=p.d}
+   yearly+=Math.max(0,b)*rt/100*(due-t)/864e5/365}
+  const left=closed?0:due?mDiff(T0,due)+1:12;
+  return{emi:bal*r,yearly,done:0,n:left,left,bal:closed?0:bal,est:false,end:due,start:null,r,day:due?due.getDate():1,mode:'Yearly interest',io:true,due}}
  const r=(+l.rate||0)/1200,n=+l.total||0,emi=+l.emi>0?+l.emi:autoEmi(l);
  const s=l.start?pd(l.start):null;let done=0;if(s){done=mDiff(s,T0)+(T0.getDate()>=s.getDate()?1:0);done=Math.max(0,Math.min(n,done))}
  let bal=balAfter(l,done),left=n-done,est=true,e2=emi;
- if(+l.bal>0){bal=+l.bal;est=false;if(modeOf(l)==='Lower EMI'&&!(+l.emi>0)&&s){e2=amort(bal,r,left)}else{const o=runOff(bal,r,emi);if(isFinite(o.m))left=o.m}}
- if(left<=0)bal=0;
+ if(+l.bal>0){bal=+l.bal;est=false}
+ const P=preps(l);if(P.length){bal-=sum(P.map(p=>(+p.amt||0)*(1+r)**Math.max(0,mDiff(pd(p.date),T0))));est=false}
+ if(!est){bal=Math.max(0,bal);if(modeOf(l)==='Lower EMI'&&!(+l.emi>0)&&s){e2=amort(bal,r,Math.max(1,left))}else{const o=runOff(bal,r,emi);if(isFinite(o.m))left=o.m}}
+ if(bal<=0.5){bal=0;left=0}if(left<=0)bal=0;
  const end=s&&est?new Date(s.getFullYear(),s.getMonth()+n-1,1):new Date(CY,CM-1+left-(s&&T0.getDate()>=s.getDate()?0:1),1);
  return{emi:e2,done,n,left,bal,est,end,start:s,r,day:s?s.getDate():5,mode:modeOf(l)}}
 const emiOf=l=>ls(l).emi;
 const payOf=l=>{const s=ls(l);return s.io?s.yearly:s.emi};
-function inMonth(l,y,m){const s=ls(l);if(s.io)return !!s.due&&s.bal>0&&s.due.getMonth()+1===m&&mk(y,m)>=mk(s.due.getFullYear(),s.due.getMonth()+1);if(!s.start)return s.left>0;const k=(y-s.start.getFullYear())*12+(m-1-s.start.getMonth());
+const closedIn=(l,y,m)=>!!l.closedAt&&String(l.closedAt).startsWith(mk(y,m));
+function inMonth(l,y,m){const s=ls(l);if(s.io){if(closedIn(l,y,m))return true;return !!s.due&&s.bal>0&&s.due.getMonth()+1===m&&mk(y,m)>=mk(s.due.getFullYear(),s.due.getMonth()+1)}if(!s.start)return s.left>0;const k=(y-s.start.getFullYear())*12+(m-1-s.start.getMonth());
  if(!s.est&&s.mode!=='Lower EMI'){const nowK=mDiff(s.start,new Date(y,m-1,1)),cur=mDiff(s.start,T0);return k>=0&&nowK-cur<s.left+(T0.getDate()>=s.day?1:0)&&nowK>=0}
  return k>=0&&k<s.n}
 function dueIn(d,y,m){const dm=+d.month||1,st=FREQ[d.freq];if(st===undefined||st===0)return dm===m&&(+d.year||y)===y;if(st===1)return true;return((m-dm)%st+st)%st===0}
 const active=()=>S.loans.filter(l=>{const s=ls(l);return s.bal>0&&s.left>0});
-const target=()=>{const L=active();return S.debtStrategy==='snowball'?[...L].sort((a,b)=>ls(a).bal-ls(b).bal)[0]:[...L].sort((a,b)=>b.rate-a.rate)[0]};
+/* start-of-month balance: this month's extra payments added back, so ticked items keep their amounts */
+const startBal=l=>{const s=ls(l);return s.bal+(s.io||!s.est?thisMonthPre(l):0)};
+const canExtra=(l,k)=>l.prepay==='no'?false:!(l.prepay==='from'&&l.extraFrom&&monIdx(l.extraFrom)>(k||0));
+const STRAT={snowball:{n:'Snowball',d:'Smallest loan first. Quick wins, and pledged gold comes back sooner.'},avalanche:{n:'Avalanche',d:'Highest interest first. Saves the most when rates are far apart.'},custom:{n:'My order',d:'You choose the order. Move loans up or down with the arrows.'}};
+function ordSort(list,strategy,order,balOf,rateOf){strategy=strategy||S.debtStrategy||'avalanche';rateOf=rateOf||(x=>+x.rate||0);
+ if(strategy==='custom'){const O=order||S.debtOrder||[],ix=id=>{const i=O.indexOf(id);return i<0?999:i};return[...list].sort((a,b)=>ix(a.id)-ix(b.id)||balOf(a)-balOf(b))}
+ if(strategy==='snowball')return[...list].sort((a,b)=>balOf(a)-balOf(b));
+ return[...list].sort((a,b)=>rateOf(b)-rateOf(a)||balOf(a)-balOf(b))}
+/* which loans get extra money this month, in order */
+function extraOrder(pool){const L=S.loans.filter(l=>startBal(l)>0.5&&canExtra(l,0)),st=S.debtStrategy||'avalanche',O=ordSort(L,st,null,startBal);
+ if(st==='snowball'||!pool)return O;const sm=O.filter(l=>startBal(l)<=pool).sort((a,b)=>startBal(a)-startBal(b));return[...sm,...O.filter(l=>!sm.includes(l))]}
+const target=pool=>extraOrder(pool)[0]||null;
+function alloc(amount,taken){const out=[];let rest=amount;for(const l of extraOrder(amount)){if(rest<1)break;const room=startBal(l)-(taken[l.id]||0);if(room<1)continue;const a=Math.min(rest,room);out.push({l,a});taken[l.id]=(taken[l.id]||0)+a;rest-=a}return{out,rest}}
 const cardOf=x=>S.cards.find(c=>c.id===x.card)||{name:'Card',fee:500,days:45};
-function needs(){const ess=sum(S.needs.map(n=>n.amt)),emi=sum(active().map(emiOf)),dues=sum(S.dues.map(d=>{const st=FREQ[d.freq];return st?(+d.amt||0)/st:0})),from=off(-90),card=sum(S.ccSp.filter(x=>x.date>=from).map(x=>x.amt))/3;return{ess,emi,dues,card,total:ess+emi+dues+card}}
-const efBal=()=>S.efAcct&&S.efAcct!=='sep'&&acc(S.efAcct)?accBal(acc(S.efAcct)):(+S.efBalance||0);
+function needs(){const ess=sum(S.needs.map(n=>n.amt)),emi=sum(active().map(l=>{const s=ls(l);return s.io?s.yearly/12:s.emi})),dues=sum(S.dues.map(d=>{const st=FREQ[d.freq];return st?(+d.amt||0)/st:0})),from=off(-90),card=sum(S.ccSp.filter(x=>x.date>=from).map(x=>x.amt))/3;return{ess,emi,dues,card,total:ess+emi+dues+card}}
+/* gold: grams pledged for active gold loans are not free */
+const pledgedG=()=>{const G=S.loans.filter(l=>l.kind==='Gold loan'&&ls(l).bal>0);if(!G.length)return 0;if(G.some(l=>!(+l.goldG>0)))return +S.goldG||0;return Math.min(+S.goldG||0,sum(G.map(l=>+l.goldG)))};
+const freeGold=()=>Math.max(0,(+S.goldG||0)-pledgedG())*(+S.goldP||0);
+const efIs=()=>S.efIs||(S.efAcct&&S.efAcct!=='sep'?'bank':'sep');
+const efBal=()=>efIs()==='gold'?freeGold():efIs()==='bank'&&acc(S.efAcct)?accBal(acc(S.efAcct)):(+S.efBalance||0);
+/* PF: grows by the monthly amount, interest added each March */
+const pfRateAt=d=>S.pfRate2From&&+S.pfRate2>0&&d>=pd(S.pfRate2From)?+S.pfRate2:(+S.pfRate||8.25);
+const pfMonthOk=k=>!!(S.pfOk||{})[k];
+function pfSeries(months){if(!(+S.pfBal>0||+S.pfMonthly>0))return null;const a=S.pfAsOf?pd(S.pfAsOf):T0,wd=pfWithdrawals(),M=+S.pfMonthly||0,day=+S.pfDay||10;let b=+S.pfBal||0,ai=0,nowVal=null;const pts=[];
+ for(let i=0;i<600;i++){const d=new Date(a.getFullYear(),a.getMonth()+i,1),key=mk(d.getFullYear(),d.getMonth()+1),k=monIdx(d);if(k>(months||0))break;
+  const due=i>0||a.getDate()<day,add=M>0&&due;if(add)b+=M;const pend=k===0&&add&&!pfMonthOk(key)?M:0;
+  const w0=sum((S.lumps||[]).filter(x=>x.from==='PF'&&x.month===key&&(k!==0||isPaid(CY,CM,'b'+x.id))).map(x=>+x.amt||0)),before=b+ai,w=Math.min(w0,Math.max(0,b*0.75));b-=w;
+  ai+=Math.max(0,b)*pfRateAt(d)/1200;if(d.getMonth()===2){b+=ai;ai=0}
+  if(k===0)nowVal=b+ai-pend;if(k>=0)pts.push({k:key,v:Math.max(0,b+ai),w:wd[key]||0,before})}
+ if(nowVal===null)nowVal=b+ai;return{now:Math.max(0,nowVal),pts}}
+function pfWithdrawals(){const w={};(S.lumps||[]).filter(x=>x.from==='PF').forEach(x=>{w[x.month]=(w[x.month]||0)+(+x.amt||0)});return w}
+const pfNow=()=>{const s=pfSeries(0);return s?s.now:0};
+function pfWarnings(){const out=[];const s=pfSeries(36);if(!s)return out;(S.lumps||[]).filter(x=>x.from==='PF').forEach(x=>{const p=s.pts.find(q=>q.k===x.month);if(!p)return;const before=p.before-sum((S.lumps||[]).filter(y=>y.from==='PF'&&y.month===x.month&&y.id!==x.id).map(y=>+y.amt||0)),max=Math.max(0,before*0.75);if(+x.amt>max+1)out.push({x,max,before})});return out}
+/* RD */
+function rdInfo(d){const P=+d.monthly||0,R=(+d.rate||0)/100,n=+d.months||0,st=d.start?pd(d.start):T0;const inst=i=>new Date(st.getFullYear(),st.getMonth()+i,st.getDate());
+ const mat=new Date(st.getFullYear(),st.getMonth()+n,st.getDate());let paid=0,val=0;for(let i=0;i<n;i++){const t=inst(i);if(t<=T0){paid++;val+=P*(1+R/4)**(4*((T0-t)/864e5/365))}}
+ let matVal=0;for(let i=0;i<n;i++)matVal+=P*(1+R/4)**(4*(n-i)/12);return{paid,left:n-paid,val,mat,matVal,put:paid*P,done:T0>=mat}}
+const rdNow=()=>sum((S.rds||[]).filter(d=>!rdInfo(d).done).map(d=>rdInfo(d).val));
 const RULES={'debt-first':{n:'Debt first',d:'After bills and essentials, spare money goes to your loans. 10% is kept to live on.'},'50-30-20':{n:'50 / 30 / 20',d:'Half for needs and debt, 30% for wants, 20% for savings.'},'70-30':{n:'70 / 30',d:'70% to live on, 30% to savings and debt.'},'pay-first':{n:'Budget first',d:'Savings come off first; you spend the rest.'},'emergency':{n:'Emergency first',d:'Spare money builds the emergency fund until it’s full.'}};
 function compute(y,m,ro){
  const other=S.incomes.filter(i=>dueIn(i,y,m)),sal=(+S.salary||0)+sum(other.map(i=>i.amt)),loans=S.loans.filter(l=>inMonth(l,y,m)),emi=sum(loans.map(payOf)),cardsT=sum(S.ccSp.filter(x=>x.due&&x.due.startsWith(mk(y,m))).map(x=>x.amt));
- const duesT=sum(S.dues.filter(d=>dueIn(d,y,m)).map(d=>d.amt)),ess=sum(S.needs.map(n=>n.amt));
- const invPlan=sum(S.invest.map(i=>+i.amt||0)),mand=emi+cardsT+duesT+ess+invPlan,core=needs().total,goal=6*core,gap=Math.max(0,goal-efBal()),free=Math.max(0,sal-mand);
- let rule=ro||S.rule;if(rule==='emergency'&&gap<=0)rule='50-30-20';
+ const duesT=sum(S.dues.filter(d=>dueIn(d,y,m)).map(d=>d.amt)),ess=sum(S.needs.map(n=>n.amt)),rdT=sum((S.rds||[]).filter(d=>rdDue(d,y,m)).map(d=>+d.monthly||0));
+ const invPlan=sum(S.invest.map(i=>+i.amt||0))+rdT,mand=emi+cardsT+duesT+ess+invPlan,core=needs().total,goal=6*core,gap=Math.max(0,goal-efBal()),free=Math.max(0,sal-mand);
+ let rule=ro||S.rule;if(rule==='emergency'&&(gap<=0||efIs()==='gold'))rule='50-30-20';
  let save=0,wants=0;
  if(rule==='50-30-20'){save=.2*sal;wants=.3*sal;const o=mand-.5*sal;if(o>0){const w=Math.min(o,wants);wants-=w;save-=o-w}else save-=o}
  else if(rule==='70-30'){save=.3*sal;wants=.7*sal-mand;if(wants<0){save+=wants;wants=0}}
@@ -282,45 +344,76 @@ function compute(y,m,ro){
  else{wants=Math.min(free,.1*sal);save=free-wants}
  save=Math.max(0,save);wants=Math.max(0,wants);
  let left=save;const efMode=rule==='emergency',dMode=rule==='debt-first'&&active().length>0;
- const ef=gap>0?(+S.efMonthly>0?Math.min(gap,+S.efMonthly):Math.min(gap,efMode?left:dMode?left*.1:left*.5)):0;left=Math.max(0,left-ef);
+ const ef=efIs()==='gold'||gap<=0?0:(+S.efMonthly>0?Math.min(gap,+S.efMonthly):Math.min(gap,efMode?left:dMode?left*.1:left*.5));left=Math.max(0,left-ef);
  const preUser=sum(active().map(l=>+l.extra||0)),pre=efMode?0:dMode?left:Math.min(preUser,left);left-=pre;
  const inv=invPlan;
- return{sal,other,emi,cardsT,duesT,ess,mand,core,goal,gap,ef,pre,preUser,inv,invPlan,left,wants,top:target(),dMode,efMode,rule}}
+ return{sal,other,emi,cardsT,duesT,ess,mand,core,goal,gap,ef,pre,preUser,inv,invPlan,left,wants,top:target(pre),dMode,efMode,rule}}
+const rdDue=(d,y,m)=>{if(!(+d.monthly>0)||!d.start)return false;const k=mDiff(pd(d.start),new Date(y,m-1,1));return k>=0&&k<(+d.months||0)};
 function events(y,m){
- const E=[],A=a0(),P=compute(y,m);
+ const E=[],A=a0(),P=compute(y,m),cur=y===CY&&m===CM;
  if(+S.salary)E.push({id:'sal',day:+S.payDay||1,t:'Salary',sub:'into '+accName(S.salAcct),a:+S.salary,in:1,acct:S.salAcct||A,cat:'Salary',grp:'Income',type:'sal'});
  S.incomes.filter(i=>dueIn(i,y,m)).forEach(i=>E.push({id:'n'+i.id,day:+i.day||1,t:i.name||'Income',sub:'into '+accName(i.acct),a:+i.amt,in:1,acct:i.acct,cat:'Other income',grp:'Income',type:'inc'}));
- S.loans.filter(l=>inMonth(l,y,m)).forEach(l=>{const s=ls(l);E.push({id:'l'+l.id,day:s.day,t:(l.name||'Loan')+(s.io?' interest':' EMI'),sub:(s.io?'Yearly interest · ':'')+'from '+accName(l.acct)+(+l.extra&&!s.io?` · incl. ${inr(l.extra)} extra`:''),a:payOf(l)+(s.io?0:(+l.extra||0)),acct:l.acct,cat:'EMI',grp:'Loans',type:'emi'})});
- S.loans.filter(l=>l.repay==='yearly'&&+l.extra>0&&ls(l).bal>0).forEach(l=>E.push({id:'lx'+l.id,day:+l.extraDay||ls(l).day,t:'Extra to '+(l.name||'loan'),sub:'Cuts the principal, so interest falls',a:+l.extra,acct:l.acct,cat:'EMI',grp:'Loans',type:'emi'}));
+ S.loans.filter(l=>inMonth(l,y,m)).forEach(l=>{const s=ls(l),cl=s.io&&closedIn(l,y,m)&&!(s.due&&s.due.getMonth()+1===m);const ex=!s.io&&+l.extra>0&&canExtra(l,monIdx(new Date(y,m-1,1)))?+l.extra:0;
+  E.push({id:'l'+l.id,day:cl?pd(l.closedAt).getDate():s.day,t:(l.name||'Loan')+(s.io?' interest':' EMI'),sub:(s.io?(cl?'Interest up to closing · ':'Yearly interest · '):'')+'from '+accName(l.acct)+(ex?` · incl. ${inr(ex)} extra`:''),a:payOf(l)+ex,acct:l.acct,cat:'EMI',grp:'Loans',type:'emi',loan:ex?l.id:'',pre:ex})});
+ S.loans.filter(l=>l.repay==='yearly'&&+l.extra>0&&startBal(l)>0.5).forEach(l=>E.push({id:'lx'+l.id,day:+l.extraDay||ls(l).day,t:'Extra to '+(l.name||'loan'),sub:'Cuts the principal, so interest falls',a:Math.min(+l.extra,startBal(l)),acct:l.acct,cat:'EMI',grp:'Loans',type:'extra',loan:l.id,pre:Math.min(+l.extra,startBal(l))}));
  S.ccSp.filter(x=>x.due&&x.due.startsWith(mk(y,m))).forEach(x=>{const c=cardOf(x);E.push({id:'s'+x.id,day:pd(x.due).getDate(),t:c.name+' payment',sub:(x.note||'Card spend')+` · ${inr(+c.fee||0)} fee if missed`,a:+x.amt,acct:c.acct,cat:'Credit card bill',grp:'Credit card',type:'card',cc:x.id})});
- S.needs.forEach(n=>{if(!+n.amt)return;const dated=+n.day>0;E.push({id:'e'+n.id,day:dated?+n.day:0,t:n.name||'Expense',sub:dated?'':'Any time this month',a:+n.amt,acct:n.acct||A,cat:n.cat||'Bills',grp:dated?'Bills':'Cash & essentials',type:dated?'bill':'ess'})});
+ S.needs.forEach(n=>{if(!+n.amt)return;const dated=+n.day>0;E.push({id:'e'+n.id,day:dated?+n.day:0,t:n.name||'Expense',sub:dated?'':'Any time this month',a:+n.amt,acct:n.acct||A,cat:n.cat||'Bills',grp:dated?'Bills':'Cash & essentials',type:dated?'bill':'ess',cash:/cash|grocer/i.test((n.name||'')+' '+(n.cat||''))})});
  S.dues.filter(d=>dueIn(d,y,m)).forEach(d=>E.push({id:'d'+d.id,day:+d.day||1,t:d.name||d.kind,sub:(d.kind||'Due')+' · from '+accName(d.acct),a:+d.amt,acct:d.acct,cat:isIns(d.kind)?'Insurance':'Bills',grp:'Bills',type:isIns(d.kind)?'ins':'bill'}));
- S.invest.filter(i=>+i.amt>0).forEach(i=>E.push({id:'i'+i.id,day:+i.day||5,t:i.name||i.kind,sub:(i.kind||'')+' · from '+accName(i.acct),a:+i.amt,acct:i.acct,cat:'Investment',grp:'Savings',type:'inv',inv:i.id}));
- if(P.ef>0)E.push({id:'ef',day:+S.efDay||3,t:'Emergency fund top-up',sub:S.efAcct==='sep'?'to your emergency fund':'move to '+accName(S.efAcct),a:P.ef,acct:S.salAcct||A,cat:'Emergency fund',grp:'Savings',type:'ef',ef:1});
- const xa=P.dMode?Math.max(0,P.pre-P.preUser):0;if(xa>=100&&P.top)E.push({id:'x',day:ls(P.top).day,t:'Extra to '+P.top.name,sub:'Debt first plan',a:xa,acct:P.top.acct,cat:'EMI',grp:'Savings',type:'extra'});
+ S.invest.filter(i=>+i.amt>0).forEach(i=>E.push({id:'i'+i.id,day:+i.day||5,t:i.name||i.kind,sub:(i.kind||'')+' · from '+accName(i.acct),a:+i.amt,acct:i.acct,cat:'Investment',grp:'Savings',type:'inv',inv:i.id,kind:i.kind}));
+ (S.rds||[]).filter(d=>rdDue(d,y,m)).forEach(d=>{const k=mDiff(pd(d.start),new Date(y,m-1,1));E.push({id:'r'+d.id,day:+d.day||pd(d.start).getDate(),t:(d.name||'RD')+' installment',sub:`${k+1} of ${d.months} · from `+accName(d.acct),a:+d.monthly,acct:d.acct,cat:'Investment',grp:'Savings',type:'rd'})});
+ (S.rds||[]).forEach(d=>{const I=rdInfo(d);if(I.mat.getFullYear()===y&&I.mat.getMonth()+1===m)E.push({id:'rm'+d.id,day:I.mat.getDate(),t:(d.name||'RD')+' matures',sub:'into '+accName(d.acct)+' · can go to your next loan',a:I.matVal,in:1,acct:d.acct,cat:'Other income',grp:'Income',type:'inc'})});
+ if(P.ef>0)E.push({id:'ef',day:+S.efDay||3,t:'Emergency fund top-up',sub:efIs()==='sep'?'to your emergency fund':'move to '+accName(S.efAcct),a:P.ef,acct:S.salAcct||A,cat:'Emergency fund',grp:'Savings',type:'ef',ef:1});
+ /* extra to loans (debt first) and big payments, split by your loan order. Ticked ones keep the amount they had. */
+ const PD=S.paid[mk(y,m)]||{},stored=Object.entries(PD).filter(([id,v])=>v&&typeof v==='object'&&v.loan).map(([id,v])=>({id,...v})),lname=id=>S.loans.find(l=>l.id===id)?.name||'loan';
+ const taken={};S.loans.forEach(l=>{if(l.repay==='yearly'&&+l.extra>0)taken[l.id]=Math.min(+l.extra,startBal(l))});
+ stored.filter(v=>/^(x|b)/.test(v.id)).forEach(v=>{taken[v.loan]=(taken[v.loan]||0)+v.a});
+ const xa=P.dMode?Math.max(0,P.pre-P.preUser):0,sx=stored.filter(v=>/^x/.test(v.id));
+ sx.forEach(v=>E.push({id:v.id,day:v.day||5,t:'Extra to '+lname(v.loan),sub:'Cuts the principal',a:v.a,acct:v.acct||A,cat:'EMI',grp:'Savings',type:'extra',loan:v.loan,pre:v.a}));
+ const xr=Math.max(0,xa-sum(sx.map(v=>v.a)));
+ if(xr>=100){const used=new Set(sx.map(v=>v.id));const{out,rest}=alloc(xr,taken);out.forEach(({l,a})=>{const id=!used.has('x')?'x':'x'+l.id;used.add(id);E.push({id,day:l.repay==='yearly'?(+l.extraDay||5):ls(l).day,t:'Extra to '+l.name,sub:`${STRAT[S.debtStrategy||'avalanche'].n} plan · cuts the principal`,a,acct:l.acct||A,cat:'EMI',grp:'Savings',type:'extra',loan:l.id,pre:a})});
+  if(rest>=100&&!PD.xs)E.push({id:'xs',day:5,t:'Keep aside for loans',sub:'No loan can take extra yet. Save it, and it goes in later.',a:rest,acct:S.salAcct||A,cat:'Transfer',grp:'Savings',type:'keep'})}
+ if(PD.xs&&!E.some(e=>e.id==='xs'))E.push({id:'xs',day:5,t:'Keep aside for loans',sub:'Saved for later',a:typeof PD.xs==='object'?PD.xs.a:0,acct:S.salAcct||A,cat:'Transfer',grp:'Savings',type:'keep'});
+ (S.lumps||[]).filter(b=>b.month===mk(y,m)).forEach(b=>{const nm=b.from==='Other'&&b.note?b.note:b.from,sb=stored.filter(v=>v.id.startsWith('b'+b.id)&&v.id!=='b'+b.id+'-k');
+  sb.forEach(v=>E.push({id:v.id,day:+b.day||10,t:`${nm} money to ${lname(v.loan)}`,sub:'Big payment',a:v.a,acct:null,cat:'EMI',grp:'Big payments',type:'lump',loan:v.loan,pre:v.a,lump:b.id}));
+  const used=new Set(sb.map(v=>v.id));let i=0;const nid=()=>{let id;do{id='b'+b.id+(i?'-'+i:'');i++}while(used.has(id));used.add(id);return id};
+  const{out,rest}=alloc(Math.max(0,(+b.amt||0)-sum(sb.map(v=>v.a))),taken);
+  out.forEach(({l,a})=>E.push({id:nid(),day:+b.day||10,t:`${nm} money to ${l.name}`,sub:'Big payment'+(a>=startBal(l)-(taken[l.id]||0)+a-1?' · closes the loan':''),a,acct:null,cat:'EMI',grp:'Big payments',type:'lump',loan:l.id,pre:a,lump:b.id}));
+  if(rest>=1)E.push({id:'b'+b.id+'-k',day:+b.day||10,t:`${nm} money: keep aside`,sub:'No loan can take it this month',a:rest,acct:null,cat:'Transfer',grp:'Big payments',type:'lump',lump:b.id})});
+ /* ticked items keep the amount they were ticked with */
+ E.forEach(e=>{const v=PD[e.id];if(v&&typeof v==='object'&&v.a>=0&&!e.loan){e.a=v.a}});
  const dim=new Date(y,m,0).getDate();E.forEach(e=>{e.y=y;e.m=m;if(e.day){e.day=Math.min(Math.max(1,e.day),dim);e.date=`${y}-${pad(m)}-${pad(e.day)}`}else e.date=`${y}-${pad(m)}-${pad(dim)}`});
  return E.sort((a,b)=>(a.day||99)-(b.day||99))}
 const isPaid=(y,m,id)=>!!S.paid[mk(y,m)]?.[id];
 const isLate=e=>!e.in&&e.day&&e.date<todayStr&&!isPaid(e.y,e.m,e.id);
 function setPaid(e,on){
  const k=mk(e.y,e.m),link=k+'|'+e.id;S.paid[k]=S.paid[k]||{};S.txns=S.txns.filter(t=>t.link!==link);
- const iv=e.inv&&S.invest.find(x=>x.id===e.inv);
- if(on){S.paid[k][e.id]=1;const date=k<mk(CY,CM)?e.date:todayStr;
+ const iv=e.inv&&S.invest.find(x=>x.id===e.inv),ln=e.loan&&S.loans.find(x=>x.id===e.loan);
+ if(ln){ln.prepaid=preps(ln).filter(p=>p.link!==link)}
+ if(on){S.paid[k][e.id]=e.loan?{a:e.a,loan:e.loan,day:e.day,acct:e.acct}:{a:e.a};const date=k<mk(CY,CM)?e.date:todayStr;
   if(e.acct)S.txns.push({id:uid(),date,acct:e.acct,amt:e.in?e.a:-e.a,cat:e.cat,note:e.t,link});
-  if(e.ef){if(S.efAcct==='sep')S.efBalance=(+S.efBalance||0)+e.a;else if(S.efAcct&&S.efAcct!==e.acct)S.txns.push({id:uid(),date,acct:S.efAcct,amt:e.a,cat:'Transfer',note:'Emergency fund top-up',link})}
-  if(iv){iv.invested=(+iv.invested||0)+e.a;iv.value=(+iv.value||0)+e.a}}
- else{delete S.paid[k][e.id];if(e.ef&&S.efAcct==='sep')S.efBalance=Math.max(0,(+S.efBalance||0)-e.a);if(iv){iv.invested=Math.max(0,(+iv.invested||0)-e.a);iv.value=Math.max(0,(+iv.value||0)-e.a)}}}
-function simDebt(pool){
- const L=active().map(l=>{const s=ls(l);return{n:l.name,b:s.bal,r:s.r,e:s.io?(+l.extra||0):s.emi,io:s.io,rate:+l.rate||0,c:0}});let k=0,int=0,paid=0;const series=[sum(L.map(x=>x.b))],snaps=[];
- while(L.some(x=>x.b>0.5)&&k<600){k++;let free=pool;
-  L.forEach(x=>{if(x.c)return;const t=x.b*x.r;int+=t;x.b+=t;if(x.io){x.b-=t;paid+=t}const p=Math.min(x.e,x.b);x.b-=p;paid+=p;free+=x.e-p});
-  free+=sum(L.filter(x=>x.c).map(x=>x.e));const live=L.filter(x=>x.b>0.5).sort(S.debtStrategy==='snowball'?(a,b)=>a.b-b.b:(a,b)=>b.rate-a.rate||a.b-b.b);
+  if(e.ef){if(efIs()==='sep')S.efBalance=(+S.efBalance||0)+e.a;else if(S.efAcct&&S.efAcct!==e.acct)S.txns.push({id:uid(),date,acct:S.efAcct,amt:e.a,cat:'Transfer',note:'Emergency fund top-up',link})}
+  if(iv){iv.invested=(+iv.invested||0)+e.a;iv.value=(+iv.value||0)+e.a}
+  if(ln&&e.pre>0){ln.prepaid.push({link,date,amt:e.pre});if(ls(ln).bal<=0.5&&!ln.closedAt){ln.closedAt=date;justClosed=ln.id}}}
+ else{delete S.paid[k][e.id];if(e.ef&&efIs()==='sep')S.efBalance=Math.max(0,(+S.efBalance||0)-e.a);if(iv){iv.invested=Math.max(0,(+iv.invested||0)-e.a);iv.value=Math.max(0,(+iv.value||0)-e.a)}
+  if(ln&&ln.closedAt&&ls(ln).bal>0.5)delete ln.closedAt}}
+let justClosed=null;
+/* month-by-month payoff: EMIs, then extra money in your order; locked loans wait; money with nowhere to go is kept for later */
+function simDebt(pool,o){o=o||{};const st=o.strategy||S.debtStrategy||'avalanche',order=o.order||S.debtOrder,lumpsOn=o.lumps!==false;
+ const L=active().map(l=>{const s=ls(l);return{id:l.id,n:l.name,b:s.bal,r:s.r,e:s.io?0:s.emi,io:s.io,rate:+l.rate||0,c:0,lk:l.prepay==='no'?1e9:l.prepay==='from'&&l.extraFrom?monIdx(l.extraFrom):-1}});
+ const lumps={},pw=pfWarnings();if(lumpsOn)(S.lumps||[]).forEach(x=>{const k=monIdx(x.month+'-01'),w=pw.find(q=>q.x.id===x.id),amt=w?Math.min(+x.amt||0,w.max):(+x.amt||0);if(k>=0&&!(k===0&&(S.paid[mk(CY,CM)]||{})['b'+x.id]))lumps[k]=(lumps[k]||0)+amt});
+ let k=0,int=0,paid=0,kept=0;const series=[sum(L.map(x=>x.b))],snaps=[],done={};
+ while(L.some(x=>x.b>0.5)&&k<600){const mi=k;k++;let free=pool+(lumps[mi]||0)+kept;kept=0;
+  L.forEach(x=>{if(x.c)return;const t=x.b*x.r;int+=t;if(x.io){paid+=t;return}x.b+=t;const p=Math.min(x.e,x.b);x.b-=p;paid+=p;free+=x.e-p});
+  free+=sum(L.filter(x=>x.c&&!x.io).map(x=>x.e));
+  let live=ordSort(L.filter(x=>x.b>0.5&&!x.c&&x.lk<=mi),st,order,x=>x.b,x=>x.rate);
+  if(st!=='snowball'){const sm=live.filter(x=>x.b<=free).sort((a,b)=>a.b-b.b);live=[...sm,...live.filter(x=>!sm.includes(x))]}
   for(const x of live){if(free<=0)break;const p=Math.min(free,x.b);x.b-=p;free-=p;paid+=p}
-  L.forEach(x=>{if(x.b<=0.5&&!x.c){x.c=k;x.b=0}});series.push(sum(L.map(x=>x.b)));snaps.push({paid,int,owed:sum(L.map(x=>x.b))})}
- return{m:k,int,series,snaps}}
-function worth(){const bank=sum(S.accounts.map(accBal)),inv=sum(S.invest.map(i=>+i.value||0)),gold=(+S.goldG||0)*(+S.goldP||0),cash=+S.cash||0,ast=sum(S.assets.map(a=>a.value)),ef=S.efAcct==='sep'?(+S.efBalance||0):0,lent=sum((S.lends||[]).filter(l=>l.dir==='lent').map(l=>(+l.amt||0)-sum((l.back||[]).map(b=>b.amt))));
+  if(free>0&&L.some(x=>x.b>0.5&&!x.c))kept=free;
+  L.forEach(x=>{if(x.b<=0.5&&!x.c){x.c=k;x.b=0;done[x.id]=mi}});series.push(sum(L.map(x=>x.b)));snaps.push({paid,int,owed:sum(L.map(x=>x.b))})}
+ return{m:k,end:Math.max(0,k-1),int,series,snaps,done}}
+function worth(){const bank=sum(S.accounts.map(accBal)),inv=sum(S.invest.map(i=>+i.value||0)),gold=(+S.goldG||0)*(+S.goldP||0),cash=+S.cash||0,ast=sum(S.assets.map(a=>a.value)),ef=efIs()==='sep'?(+S.efBalance||0):0,pf=pfNow(),rd=rdNow(),lent=sum((S.lends||[]).filter(l=>l.dir==='lent').map(l=>(+l.amt||0)-sum((l.back||[]).map(b=>b.amt))));
  const loans=sum(active().map(l=>ls(l).bal)),cards=sum(S.ccSp.filter(x=>!spPaid(x)).map(x=>+x.amt||0)),borr=sum((S.lends||[]).filter(l=>l.dir==='borrowed').map(l=>(+l.amt||0)-sum((l.back||[]).map(b=>b.amt))));
- const own=bank+inv+gold+cash+ast+ef+lent,owe=loans+cards+borr;return{bank,inv,gold,cash,ast,ef,lent,loans,cards,borr,own,owe,net:own-owe}}
+ const own=bank+inv+gold+cash+ast+ef+pf+rd+lent,owe=loans+cards+borr;return{bank,inv,gold,cash,ast,ef,pf,rd,lent,loans,cards,borr,own,owe,net:own-owe}}
 const spPaid=x=>{const d=pd(x.due);return isPaid(d.getFullYear(),d.getMonth()+1,'s'+x.id)};
 function planPool(){const P=compute(CY,CM);return P.dMode?P.pre:P.preUser}
 
@@ -338,7 +431,8 @@ function renderHome(){
  const L=[...up,...nextM].slice(0,3);
  $('#h-due').innerHTML=L.length?L.map(dueRow).join(''):'<div class="due"><span class="mute" style="font-size:15px">Nothing due right now. All caught up.</span></div>';
  const W=worth(),pool=planPool(),D=simDebt(pool),D0=simDebt(0);
- $('#h-tiles').innerHTML=(active().length?`<a class="tile" href="#goals"><small>Debt-free by</small><b>${monK(D.m)}</b><em class="good">${D0.m>D.m?`${D0.m-D.m} months sooner`:'at current pace'}</em></a>`:`<a class="tile" href="#goals"><small>Loans</small><b>Debt-free</b><em class="good">Nothing owed</em></a>`)+`<a class="tile" href="#wealth"><small>Net worth</small><b class="${W.net<0?'bad':''}">${inr(W.net)}</b><em class="mute">own ${inr(W.own)} · owe ${inr(W.owe)}</em></a>`;
+ $('#h-tiles').innerHTML=(active().length?`<a class="tile" href="#goals"><small>Debt-free by</small><b>${monK(D.end)}</b><em class="good">${D0.m>D.m?`${D0.m-D.m} months sooner`:'at current pace'}</em></a>`:`<a class="tile" href="#goals"><small>Loans</small><b>Debt-free</b><em class="good">Nothing owed</em></a>`)+`<a class="tile" href="#wealth"><small>Net worth</small><b class="${W.net<0?'bad':''}">${inr(W.net)}</b><em class="mute">own ${inr(W.own)} · owe ${inr(W.owe)}</em></a>`;
+ const cl=S.loans.filter(l=>l.closedAt&&(T0-pd(l.closedAt))/864e5<=45);$('#h-closed').innerHTML=cl.map(l=>`<div class="banner sal" style="margin:12px 0 0"><span class="good" style="font-size:14px;font-weight:600">Loan closed on ${sd(l.closedAt)}</span><b style="font-size:22px">${esc(l.name)} is closed</b><p>${l.kind==='Gold loan'?'Collect your pledged gold from the bank. Its value stays in your net worth.':l.repay==='yearly'?'Well done.':`Your ${inr(ls(l).emi||0)} EMI is free from next month.`} From now, the extra goes to your next loan.</p></div>`).join('');
  $('#samplenote').hidden=!S.sample;
  const pk=new Date(CY,CM-2,1);$('#h-sum').textContent=MN[pk.getMonth()].slice(0,3)+' summary';
 }
@@ -346,6 +440,7 @@ function dueRow(e){const late=isLate(e),d=pd(e.date),dl=Math.round((d-T0)/864e5)
 function renderBanner(){
  const b=$('#banner'),k=mk(CY,CM),dd=T0.getDate()-(+S.payDay||1),late=monthNums().out.filter(isLate);
  if(S.setupDone&&+S.salary&&dd>=0&&dd<=5&&!S.started[k]&&S.started[k+'-snooze']!==todayStr){b.innerHTML=`<div class="banner sal"><b>Salary day: got your ${inr(S.salary)}?</b><p>Start ${MN[CM-1]}’s budget. EMIs and bills come first.</p><div class="two"><a class="btn" href="#start" style="min-height:46px">Yes, start budget</a><button class="btn ghost" data-act="notyet" style="min-height:46px">Not yet</button></div></div>`;return}
+ if(S.setupDone&&+S.pfMonthly>0&&T0.getDate()>=(+S.pfDay||10)&&!pfMonthOk(k)&&S.pfNo[k]!==todayStr&&!(S.pfNo[k]&&T0.getDate()<15)){b.innerHTML=`<div class="banner sal"><b>PF check: was ${inr(S.pfMonthly)} added for ${MN[CM-1]}?</b><p>It usually comes in by the ${ord(+S.pfDay||10)}. Check the EPFO app or passbook.</p><div class="two"><button class="btn" data-act="pfyes" style="min-height:46px">Yes, added</button><button class="btn ghost" data-act="pfno" style="min-height:46px">Not yet</button></div></div>`;return}
  if(late.length&&S.setupDone){b.innerHTML=`<div class="banner late"><b class="bad">${late.length} payment${late.length>1?'s are':' is'} past the date</b><p>${late.slice(0,3).map(e=>esc(e.t)).join(', ')}. Pay when you can and tick it off.</p><a class="link" href="#checklist" style="align-self:flex-start">Open checklist →</a></div>`;return}
  b.innerHTML=''}
 
@@ -365,7 +460,7 @@ function renderChecklist(){
  const E=events(CY,CM).filter(e=>!e.in),done=E.filter(e=>isPaid(CY,CM,e.id)).length,n=E.length,c=2*Math.PI*26;
  $('#c-ring').innerHTML=`<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="${done} of ${n} done"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--good)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(n?c*done/n:0).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Figtree,sans-serif">${done}/${n}</text></svg>`;
  $('#c-title').textContent=`${MN[CM-1]} checklist`;$('#c-left').textContent=!n?'Add loans and bills in Me to build your checklist':done===n?`All done for ${MN[CM-1]}. Well done.`:`${n-done} left to tick`;
- const G=['Loans','Credit card','Bills','Cash & essentials','Savings'];CL=E;
+ const G=['Loans','Big payments','Credit card','Bills','Cash & essentials','Savings'];CL=E;
  $('#c-list').innerHTML=G.map(g=>{const L=E.filter(e=>e.grp===g);if(!L.length)return'';return`<div class="grp">${g}</div><div style="display:flex;flex-direction:column;gap:8px">${L.map(e=>{const p=isPaid(CY,CM,e.id),late=isLate(e);return`<button class="check ${p?'done':late?'late':''}" data-ck="${esc(e.id)}" aria-pressed="${p}"><span class="box">${p?ICON.tick:''}</span><span class="t"><b>${esc(e.t)}</b><small>${p?'Done':late?`Due ${sd(e.date)} · late`:e.day?['Due '+sd(e.date),esc(e.sub||'')].filter(Boolean).join(' · '):esc(e.sub||'')}</small></span><b>${inr(e.a)}</b></button>`}).join('')}</div>`}).join('')||'<div class="card mute">Nothing to pay yet. Add loans, cards and bills in Me.</div>';
 }
 let CL=[];
@@ -377,7 +472,9 @@ function renderWealth(){
  $('#w-body').innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="kv" style="align-items:baseline"><b style="font-size:32px;line-height:1" class="${W.net>=0?'good':'bad'}">${inr(W.net)}</b><small class="mute">own − owe</small></div><div class="stack" role="img" aria-label="Own ${inr(W.own)}, owe ${inr(W.owe)}"><i style="flex:${W.own||1};background:var(--goodF)"></i>${W.owe?`<i style="flex:${W.owe};background:var(--bad)"></i>`:''}</div><div class="kv"><span>You own <b class="good">${inr(W.own)}</b></span><span>You owe <b class="bad">${inr(W.owe)}</b></span></div></div>
  <div class="grp" style="margin-top:18px">What you own</div><div class="list">
  ${S.assets.map(a=>r(esc(a.name),esc(a.type||''),a.value,`data-sheet="asset" data-id="${esc(a.id)}"`)).join('')}
- ${r(`Gold${S.goldG?' · '+S.goldG+' g':''}`,pledged?'<span style="color:var(--ac);font-weight:600">Some pledged for gold loan · still yours</span>':(S.goldP?`at ${inr(S.goldP)} a gram`:'Add grams and today’s price'),W.gold,'data-sheet="gold"')}
+ ${r(`Gold${S.goldG?' · '+S.goldG+' g':''}`,pledged?`<span style="color:var(--ac);font-weight:600">${pledgedG()>=(+S.goldG||0)?'All':pledgedG()+' g'} pledged for gold loans · still yours</span>`:(S.goldP?`at ${inr(S.goldP)} a gram`:'Add grams and today’s price'),W.gold,'data-sheet="gold"')}
+ ${r('PF',+S.pfBal>0||+S.pfMonthly>0?`Grows ${inr(S.pfMonthly||0)} a month + interest`:'Add your PF balance',W.pf,'data-go="#grow" data-grow="pf"')}
+ ${(S.rds||[]).length||1?r('RD',(S.rds||[]).length?(S.rds||[]).map(d=>esc(d.name||'RD')).join(', '):'Add an RD',W.rd,'data-go="#grow" data-grow="rd"'):''}
  ${r('Investments',S.invest.map(i=>esc(i.name)).slice(0,3).join(', ')||'SIP, PPF, stocks',W.inv,'data-go="#me" data-open="invest"')}
  ${r('Bank accounts',S.accounts.map(a=>esc(a.name)).join(', '),W.bank,'data-go="#me" data-open="account"')}
  ${r('Cash in hand',S.cashAt?'Updated '+ago(S.cashAt):'Tap ✎ to update',W.cash,'data-sheet="cash"')}
@@ -402,9 +499,10 @@ function renderLoans(){
  const pp=past.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' '),fp=fut.map((v,i)=>(i?'L':'M')+X(12+i)+' '+Y(v)).join(' ');
  const down=sum(L.map(l=>{const s=ls(l);return s.est&&s.done>0?balAfter(l,s.done-1)-balAfter(l,s.done):0}));
  $('#l-body').innerHTML=`<div class="card" style="display:flex;flex-direction:column;gap:6px"><small class="mute">Still owed on ${L.length} loan${L.length>1?'s':''}</small><div class="kv" style="align-items:baseline"><b style="font-size:30px">${inr(D.series[0])}</b>${down?`<b class="good" style="font-size:14px">↓ ${inr(down)} last month</b>`:''}</div>
- <svg viewBox="0 0 318 120" width="100%" role="img" aria-label="Loans falling to zero by ${monK(D.m)}"><path d="${pp} L${X(12)} 112 L${X(0)} 112 Z" fill="var(--goodS)"/><path d="${pp}" fill="none" stroke="var(--good)" stroke-width="3" stroke-linejoin="round"/><path d="${fp}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${X(12)}" cy="${Y(D.series[0])}" r="5" fill="var(--good)"/><line x1="0" y1="112" x2="318" y2="112" stroke="var(--line)"/></svg>
- <div class="kv mute" style="font-size:12px"><span>${monK(-12)}</span><span>Today</span><span>Debt-free ${monK(D.m)}</span></div></div>
- <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${L.map(l=>{const s=ls(l),amt=+l.amount||s.bal,pc=Math.round((amt-s.bal)/(amt||1)*100),dn=s.est&&s.done>0?balAfter(l,s.done-1)-balAfter(l,s.done):0;return`<div class="card" style="padding:12px 14px;border-radius:18px;display:flex;flex-direction:column;gap:8px"><div class="kv" style="align-items:center"><b style="font-size:16px">${esc(l.name)}</b><span class="row" style="gap:4px"><b class="bad" style="font-size:16px">${inr(s.bal)}</b><button class="ed" data-sheet="loan" data-id="${esc(l.id)}" aria-label="Edit ${esc(l.name)}">${ICON.edit}</button></span></div><div class="bar"><i style="width:${Math.max(0,pc)}%"></i></div><div class="kv mute" style="font-size:13px"><span>${inr(amt-s.bal)} of ${inr(amt)} paid · ${pc}%</span>${dn?`<span class="good" style="font-weight:600">↓ ${inr(dn)} last month</span>`:''}</div><small class="mute">${s.io?`Interest ${inr(s.yearly)} a year, next due ${s.due?sd(ds(s.due))+' '+s.due.getFullYear():'—'} · paying extra cuts the principal and the interest`:`EMI ${inr(s.emi)} on the ${ord(s.day)} · ${s.done} of ${s.n} paid · ${s.left} left${s.mode==='Lower EMI'?' · extra payments lower the EMI':''}`}</small></div>`}).join('')}</div>
+ <svg viewBox="0 0 318 120" width="100%" role="img" aria-label="Loans falling to zero by ${monK(D.end)}"><path d="${pp} L${X(12)} 112 L${X(0)} 112 Z" fill="var(--goodS)"/><path d="${pp}" fill="none" stroke="var(--good)" stroke-width="3" stroke-linejoin="round"/><path d="${fp}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${X(12)}" cy="${Y(D.series[0])}" r="5" fill="var(--good)"/><line x1="0" y1="112" x2="318" y2="112" stroke="var(--line)"/></svg>
+ <div class="kv mute" style="font-size:12px"><span>${monK(-12)}</span><span>Today</span><span>Debt-free ${monK(D.end)}</span></div></div>
+ <a class="soft" href="#plan" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;text-decoration:none;color:var(--ink)"><span><b style="display:block;font-size:15px">Which loan first: ${STRAT[S.debtStrategy||'avalanche'].n}</b><small class="mute">${(S.lumps||[]).length?(S.lumps||[]).length+' big payments planned · ':''}Change the order</small></span><span style="color:var(--ac);font-size:22px">›</span></a>
+ <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${L.map(l=>{const s=ls(l),amt=+l.amount||s.bal,pc=Math.round((amt-s.bal)/(amt||1)*100),dn=s.est&&s.done>0?balAfter(l,s.done-1)-balAfter(l,s.done):0;return`<div class="card" style="padding:12px 14px;border-radius:18px;display:flex;flex-direction:column;gap:8px"><div class="kv" style="align-items:center"><b style="font-size:16px">${esc(l.name)}</b><span class="row" style="gap:4px"><b class="bad" style="font-size:16px">${inr(s.bal)}</b><button class="ed" data-sheet="loan" data-id="${esc(l.id)}" aria-label="Edit ${esc(l.name)}">${ICON.edit}</button></span></div><div class="bar"><i style="width:${Math.max(0,pc)}%"></i></div><div class="kv mute" style="font-size:13px"><span>${inr(amt-s.bal)} of ${inr(amt)} paid · ${pc}%</span>${dn?`<span class="good" style="font-weight:600">↓ ${inr(dn)} last month</span>`:''}</div><small class="mute">${s.io?`Interest ${inr(s.yearly)} a year, next due ${s.due?sd(ds(s.due))+' '+s.due.getFullYear():'—'} · paying extra cuts the principal and the interest`:`EMI ${inr(s.emi)} on the ${ord(s.day)} · ${s.done} of ${s.n} paid · ${s.left} left${s.mode==='Lower EMI'?' · extra payments lower the EMI':''}`}${l.prepay==='no'?' · no extra payments':l.prepay==='from'&&l.extraFrom&&monIdx(l.extraFrom)>0?` · 🔒 extra from ${monK(monIdx(l.extraFrom))}`:''}</small></div>`}).join('')}</div>
  <button class="add" data-sheet="loan">＋ Add a loan</button>`}
 
 /* ================= render: credit cards ================= */
@@ -429,19 +527,66 @@ function renderGoals(){
  const top=cfg.type==='debt'?(R.series[0]||1):cfg.target,maxK=Math.max(Math.min(isFinite(B.m)?B.m:60,120),isFinite(R.m)?R.m:0,1);
  const path=ser=>ser.slice(0,maxK+1).map((v,i)=>(i?'L':'M')+(i/maxK*310+4).toFixed(1)+' '+(140-v/top*128).toFixed(1)).join(' ');
  const kick={debt:'Debt-free by',ef:'Emergency fund full by',save:`Money for ${esc(cfg.name)} ready by`}[cfg.type];
- const when=!isFinite(R.m)?'Not reachable yet':R.m===0?'Already there':monK(R.m);
+ const when=!isFinite(R.m)?'Not reachable yet':R.m===0?'Already there':monK(R.m-1);
  const gain=cfg.type==='debt'?(B.m>R.m?`${B.m-R.m} months sooner and ${inr(B.int-R.int)} less interest`:'Add extra to see how much sooner'):(isFinite(B.m)&&B.m>R.m?`${B.m-R.m} months sooner than saving ${cfg.lab[0]}`:'');
  const ck=+g.ck||10,sn=R.snaps[ck]||R.snaps[R.snaps.length-1];
  const check=cfg.type==='debt'?(ck<R.m&&sn?`You’ll have paid ${inr(sn.paid)} (${inr(sn.int)} of it interest) and still owe ${inr(sn.owed)}.`:'Your loans will be closed by then.'):`You’ll have ${inr(sn?sn.owed:cfg.have)} of ${inr(cfg.target)}.`;
  if(cfg.type==='debt'&&!active().length){$('#g-body').innerHTML=goalPills(g)+'<div class="card"><b style="font-size:22px">You’re debt-free</b><p class="mute">Pick another goal.</p></div>';return}
  $('#g-body').innerHTML=goalPills(g)+(cfg.type==='save'?`<div class="two" style="margin-top:12px"><label class="fl">What for<input data-gi="name" value="${esc(g.name||'')}" placeholder="e.g. Bike"></label><label class="fl">Amount needed ₹<input data-gi="amt" type="number" inputmode="decimal" value="${esc(g.amt||'')}" placeholder="150000"></label></div>`:'')+
- `<div class="card" style="display:flex;flex-direction:column;gap:6px;margin-top:12px"><small class="mute" style="font-size:14px">${kick}</small><b style="font-size:30px;line-height:1.1">${when}</b><b class="good" style="font-size:14px">${gain}</b>
+ (cfg.type==='debt'?`<a class="soft" href="#plan" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;text-decoration:none;color:var(--ink)"><span><b style="display:block;font-size:15px">Which loan first: ${STRAT[S.debtStrategy||'avalanche'].n}</b><small class="mute">${(S.lumps||[]).length?(S.lumps||[]).length+' big payments included · ':''}Snowball, Avalanche or my order</small></span><span style="color:var(--ac);font-size:22px">›</span></a>`:'')+`<div class="card" style="display:flex;flex-direction:column;gap:6px;margin-top:12px"><small class="mute" style="font-size:14px">${kick}</small><b style="font-size:30px;line-height:1.1">${when}</b><b class="good" style="font-size:14px">${gain}</b>
  <svg viewBox="0 0 320 150" width="100%" role="img" aria-label="${kick} ${when}"><line x1="0" y1="140" x2="320" y2="140" stroke="var(--line)"/>${cfg.type!=='debt'?'<line x1="0" y1="12" x2="320" y2="12" stroke="var(--line)" stroke-dasharray="3 4"/>':''}<path d="${path(B.series)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/><path d="${path(R.series)}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/></svg>
  <div class="kv mute" style="font-size:12px"><span>${monK(0)}</span><span>${monK(maxK)}</span></div><div class="row mute" style="font-size:12px;gap:14px"><span class="row" style="gap:6px"><i style="width:16px;height:3px;background:var(--ac);border-radius:2px;display:inline-block"></i>Your plan</span><span class="row" style="gap:6px"><i style="width:16px;border-top:2px dashed var(--mute);display:inline-block"></i>${cfg.lab[0]}</span></div></div>
  <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">${cfg.q}</b><div class="pills">${cfg.lab.map((l,i)=>`<button class="pill" aria-pressed="${!custom&&i===oi}" data-gopt="${i}">${l}</button>`).join('')}</div><label class="fl">Or type an amount ₹<input data-gi="custom" type="number" inputmode="decimal" value="${custom||''}" placeholder="e.g. 30000"></label></div>
  <div class="soft" style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><div class="kv" style="align-items:center"><b style="font-size:13px;color:var(--ac)">Check a date</b><select data-gi="ck" style="min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 8px">${[3,6,10,12,18,24].map(v=>`<option value="${v}" ${v===ck?'selected':''}>${monK(v)}</option>`).join('')}</select></div><span style="font-size:15px">${check}</span></div>
  <button class="btn" data-act="goalplan" style="margin-top:16px">Make this my plan</button>`}
 const goalPills=g=>`<div class="pills">${Object.entries(GT).map(([k,l])=>`<button class="pill" aria-pressed="${g.type===k}" data-gt="${k}">${l}</button>`).join('')}</div>`;
+
+/* ================= render: which loan first ================= */
+function syncOrder(){const ids=active().map(l=>l.id);let O=(S.debtOrder||[]).filter(id=>ids.includes(id));ordSort(active(),'snowball',null,l=>ls(l).bal).forEach(l=>{if(!O.includes(l.id))O.push(l.id)});S.debtOrder=O}
+function renderPlan(){
+ const L=active();if(!L.length){$('#p-body').innerHTML='<div class="card">No loans to plan. You’re debt-free.</div>';return}
+ syncOrder();const pool=planPool(),st=S.debtStrategy||'avalanche',R={};['snowball','avalanche','custom'].forEach(k=>R[k]=simDebt(pool,{strategy:k}));
+ const cur=R[st],best=Math.min(...Object.values(R).map(r=>r.int)),diff=Math.round(cur.int-best);
+ const order=st==='custom'?S.debtOrder.map(id=>L.find(l=>l.id===id)).filter(Boolean):[...L].sort((a,b)=>(cur.done[a.id]??999)-(cur.done[b.id]??999));
+ const lk=l=>l.prepay==='no'?'🔒 No extra payments on this loan':l.prepay==='from'&&l.extraFrom&&monIdx(l.extraFrom)>0?`🔒 Extra payments allowed from ${monK(monIdx(l.extraFrom))}`:'';
+ const span=Math.max(cur.end+1,6),X=k=>(6+Math.min(k+0.5,span)/span*306).toFixed(1);
+ const dots=order.map(l=>({l,k:cur.done[l.id]})).filter(d=>d.k!==undefined).sort((a,b)=>a.k-b.k);
+ $('#p-body').innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${Object.entries(STRAT).map(([k,v])=>`<button class="pill" style="padding:0 6px" aria-pressed="${st===k}" data-strat="${k}">${v.n}</button>`).join('')}</div>
+ <p class="mute" style="font-size:14px;margin:8px 0 12px">${STRAT[st].d}</p>
+ <div class="list">${order.map((l,i)=>{const s=ls(l),dk=cur.done[l.id];return`<div class="li"><span style="width:28px;height:28px;flex:none;border-radius:14px;background:var(--acS);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:14px">${i+1}</span><div class="t"><b>${esc(l.name)}</b><small>${inr(s.bal)} · ${+l.rate||0}%</small>${lk(l)?`<small style="color:var(--ac);font-weight:600">${lk(l)}</small>`:''}</div><div style="display:flex;flex-direction:column;align-items:flex-end;padding-right:${st==='custom'?0:8}px"><small class="mute">Closed</small><b class="good" style="font-size:14px">${dk===undefined?'—':monK(dk)}</b></div>${st==='custom'?`<div style="display:flex;flex-direction:column;gap:4px"><button class="ed" style="height:30px;border:1px solid var(--line)" data-mv="${esc(l.id)}" data-dir="-1" aria-label="Move ${esc(l.name)} up">▲</button><button class="ed" style="height:30px;border:1px solid var(--line)" data-mv="${esc(l.id)}" data-dir="1" aria-label="Move ${esc(l.name)} down">▼</button></div>`:''}</div>`}).join('')}</div>
+ <div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:4px"><div class="kv" style="align-items:baseline"><small class="mute" style="font-size:14px">Debt-free by</small><small class="mute">Interest from now <b style="color:var(--ink)">${inr(cur.int)}</b></small></div><b style="font-size:28px;line-height:1.1">${monK(cur.end)}</b><small style="font-weight:600;font-size:13.5px" class="${diff<=0?'good':'mute'}">${diff<=0?'Lowest interest of the three ways':inr(diff)+' more interest than the cheapest way'}</small>
+ <svg viewBox="0 0 318 58" width="100%" role="img" aria-label="When each loan closes"><line x1="6" y1="22" x2="312" y2="22" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>${dots.map((d,i)=>`<circle cx="${X(d.k)}" cy="22" r="8" fill="var(--good)" stroke="var(--card)" stroke-width="2"/><text x="${X(d.k)}" y="${i%2?50:9}" text-anchor="${i===0?'start':i===dots.length-1?'end':'middle'}" font-size="11" font-weight="600" fill="var(--ink)" font-family="Figtree,sans-serif">${esc(d.l.name.replace(/ loan/i,''))} · ${monK(d.k).slice(0,3)}</text>`).join('')}</svg>
+ <div class="kv mute" style="font-size:12px"><span>${monK(0)}</span><span>${monK(span)}</span></div></div>
+ <div class="soft" style="margin-top:12px;font-size:14px">Extra each month: <b>${inr(pool)}</b>${S.rule!=='debt-first'?' · switch your budget plan to Debt first to send spare money here':''}</div>
+ <a class="link" href="#lumps" style="display:inline-block;margin-top:10px">${(S.lumps||[]).length?`Includes ${(S.lumps||[]).length} big payment${(S.lumps||[]).length>1?'s':''} · Edit`:'Add big payments (PF, bond, RD, bonus)'} →</a>`}
+/* ================= render: big payments ================= */
+function lumpGoesTo(b,D){const k=monIdx(b.month+'-01');const L=active().filter(l=>canExtra(l,k)&&!(D.done[l.id]!==undefined&&D.done[l.id]<k));const O=ordSort(L,S.debtStrategy,null,l=>ls(l).bal);return O[0]}
+function renderLumps(){
+ const B=[...(S.lumps||[])].sort((a,b)=>a.month.localeCompare(b.month)),D=simDebt(planPool()),W=pfWarnings();
+ $('#b-body').innerHTML=(B.length?`<div class="list">${B.map(b=>{const k=monIdx(b.month+'-01'),t=lumpGoesTo(b,D),d=new Date(CY,CM-1+k,1);return`<div class="li"><span class="d" style="width:46px;height:46px;flex:none;border-radius:12px;background:var(--acS);color:var(--ac);display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.05">${MN[d.getMonth()].slice(0,3)}<br>${d.getFullYear()}</span><div class="t"><b>${esc(b.from==='Other'&&b.note?b.note:b.from)}${b.note&&b.from!=='Other'?' · '+esc(b.note):''}</b><small class="${k<0?'':'good'}" style="font-weight:600">${k<0?'Past':t?'→ '+esc(t.name):'→ kept aside'}</small></div><b>${inr(b.amt)}</b><button class="ed" data-sheet="lump" data-id="${esc(b.id)}" aria-label="Edit big payment">${ICON.edit}</button></div>`}).join('')}</div>`:'<div class="card mute">No big payments yet. Add money you expect to put into loans at once: PF, bond, RD maturity, bonus.</div>')+
+ W.map(w=>`<div class="banner late" style="margin-top:12px"><b class="bad">PF plan too big for ${monK(monIdx(w.x.month+'-01'))}</b><p>PF will have about ${inr(w.before)} then, and about 25% must stay in. You can take about ${inr(w.max)}, not ${inr(w.x.amt)}. Your debt-free date uses ${inr(w.max)}.</p></div>`).join('')+
+ (!(+S.pfBal>0)&&B.some(b=>b.from==='PF')?'<div class="soft" style="margin-top:12px;font-size:14px">Add your PF balance in Wealth → PF & RD, so the app can check PF withdrawals.</div>':'')+
+ `<button class="add" data-sheet="lump">＋ Add a big payment</button>`}
+/* ================= render: PF & RD ================= */
+let growTab='pf';
+function renderGrow(){
+ const tabs=`<div class="two" style="grid-template-columns:1fr 1fr">${[['pf','PF'],['rd','RD']].map(([k,l])=>`<button class="pill" aria-pressed="${growTab===k}" data-grow="${k}">${l}</button>`).join('')}</div>`;
+ const rows=L=>`<div class="list" style="margin-top:12px">${L.map(([k,v,c])=>`<div class="kv" style="padding:11px 14px;border-bottom:1px solid var(--line);font-size:14.5px"><span class="mute">${k}</span><b class="${c||''}" style="text-align:right">${v}</b></div>`).join('')}</div>`;
+ if(growTab==='pf'){const P=pfSeries(12);
+  if(!P){$('#g2-body').innerHTML=tabs+'<div class="card" style="margin-top:12px"><b style="font-size:17px">Add your PF</b><p class="mute" style="margin:6px 0 12px">Enter your PF balance (from the EPFO passbook) and how much goes in each month. The app adds it every month with interest.</p><button class="btn" data-sheet="pf">Add PF</button></div>';return}
+  const pts=P.pts,mx=Math.max(...pts.map(p=>p.v),1)*1.05,n=Math.max(1,pts.length-1),X=i=>(i/n*314+2).toFixed(1),Y=v=>(110-v/mx*100).toFixed(1),line=pts.map((p,i)=>(i?'L':'M')+X(i)+' '+Y(p.v)).join(' ');
+  const k=mk(CY,CM),ok=pfMonthOk(k),ask=+S.pfMonthly>0&&!ok&&T0.getDate()>=(+S.pfDay||10),W=pfWarnings(),yr=pts[pts.length-1];
+  $('#g2-body').innerHTML=tabs+`<div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:6px"><div class="kv" style="align-items:center"><small class="mute" style="font-size:14px">PF balance today (about)</small><button class="ed" data-sheet="pf" aria-label="Edit PF">${ICON.edit}</button></div><b style="font-size:32px;line-height:1">${inr(P.now)}</b><small class="good" style="font-weight:600;font-size:13.5px">In 1 year: about ${inr(yr.v)}${pts.some(p=>p.w)?' after planned withdrawals':''}</small>
+  <svg viewBox="0 0 318 120" width="100%" role="img" aria-label="PF over the next year"><line x1="0" y1="110" x2="318" y2="110" stroke="var(--line)"/><path d="${line} L${X(n)} 110 L${X(0)} 110 Z" fill="var(--goodS)"/><path d="${line}" fill="none" stroke="var(--good)" stroke-width="3" stroke-linejoin="round"/>${pts.map((p,i)=>p.w?`<circle cx="${X(i)}" cy="${Y(p.v)}" r="5" fill="var(--bad)"/><text x="${X(i)}" y="${Math.min(118,+Y(p.v)+16)}" text-anchor="${i===0?'start':i===n?'end':'middle'}" font-size="10.5" font-weight="600" fill="var(--badT)" font-family="Figtree,sans-serif">−${inr(p.w)}</text>`:'').join('')}</svg>
+  <div class="kv mute" style="font-size:12px"><span>${monK(0)}</span><span>${monK(12)}</span></div></div>
+  ${ask?`<div class="banner sal" style="margin-top:12px"><b>Was ${inr(S.pfMonthly)} added for ${MN[CM-1]}?</b><p>Check the EPFO app or passbook.</p><div class="two"><button class="btn" data-act="pfyes" style="min-height:44px">Yes, added</button><button class="btn ghost" data-act="pfno" style="min-height:44px">Not yet</button></div></div>`:+S.pfMonthly>0&&ok?`<div class="soft" style="margin-top:12px;font-size:14px">✓ ${MN[CM-1]}’s ${inr(S.pfMonthly)} is added.</div>`:''}
+  ${rows([['Balance entered',`${inr(S.pfBal)} · ${S.pfAsOf?sd(S.pfAsOf)+' '+pd(S.pfAsOf).getFullYear():'today'}`],['Goes in every month',inr(S.pfMonthly||0)],['Interest',`${+S.pfRate||8.25}% a year${+S.pfRate2>0&&S.pfRate2From?` · ${S.pfRate2}% from ${sd(S.pfRate2From)} ${pd(S.pfRate2From).getFullYear()}`:''}`],['Added to PF by','the '+ord(+S.pfDay||10)+' each month']])}
+  ${W.map(w=>`<div class="banner late" style="margin-top:12px"><b class="bad">PF plan too big</b><p>Big payment in ${monK(monIdx(w.x.month+'-01'))}: PF will have about ${inr(w.before)}, and about 25% must stay in. You can take about ${inr(w.max)}, not ${inr(w.x.amt)}.</p></div>`).join('')}
+  <p class="mute" style="font-size:13px;margin-top:12px">Interest is added each March, like EPFO does. Once a year, check your passbook and correct the balance with ✎.</p>`;return}
+ const Rd=S.rds||[];
+ $('#g2-body').innerHTML=tabs+(Rd.length?Rd.map(d=>{const I=rdInfo(d);return`<div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:6px"><div class="kv" style="align-items:center"><small class="mute" style="font-size:14px">${esc(d.name||'RD')} · worth today</small><button class="ed" data-sheet="rd" data-id="${esc(d.id)}" aria-label="Edit RD">${ICON.edit}</button></div><b style="font-size:30px;line-height:1">${inr(I.val)}</b><small class="good" style="font-weight:600;font-size:13.5px">${inr(I.put)} put in + ${inr(I.val-I.put)} interest</small>
+  <div class="bar" style="margin-top:4px"><i style="width:${Math.round(I.paid/(+d.months||1)*100)}%"></i></div>${rows([['Every month',`${inr(d.monthly)} · from ${esc(accName(d.acct))}`],['Interest',`${+d.rate||0}% a year`],['Installments',`${I.paid} of ${d.months} · ${I.left} left`],[I.done?'Matured on':'Matures on',`${sd(ds(I.mat))} ${I.mat.getFullYear()}`],['You’ll get',`${inr(I.matVal)} (${inr(I.matVal-(+d.monthly||0)*(+d.months||0))} interest)`,'good']])}</div>`}).join(''):'<div class="card mute" style="margin-top:12px">No RD yet. Add one with its monthly amount, interest and months.</div>')+
+ `<button class="add" data-sheet="rd">＋ Add an RD</button><p class="mute" style="font-size:13px;margin-top:12px">If your bank account for the RD also shows the RD money, keep that account’s balance to your savings only, so it isn’t counted twice.</p>`}
 
 /* ================= render: summary ================= */
 function renderSummary(){
@@ -461,7 +606,7 @@ function renderSummary(){
 /* ================= edit sheets ================= */
 const SH={
  account:{t:'Bank account',list:'accounts',f:[['name','Bank name','text'],['type','Account type','pills',['Savings','Salary','Current']],['cur','Current balance ₹','num'],['low','Minimum balance to keep ₹','num']],b:()=>({name:'',type:'Savings',bal0:0,from:todayStr,low:0})},
- loan:{t:'Loan',list:'loans',f:[['name','Loan name','text'],['kind','Loan type','pills',['Personal loan','Home loan','Car loan','Gold loan','Education loan','Other']],['repay','How you repay','pills',[['emi','Monthly EMI'],['yearly','Interest once a year']]],['amount','Loan amount ₹','num'],['rate','Interest % a year','num'],['start','First EMI date','date'],['total','Total months','num'],['emi','EMI ₹ (leave empty: calculated)','num'],['acct','Paid from','acct'],['extra','Extra I pay every month ₹','num'],['bal','Owed now ₹ (after a prepayment)','num'],['pre','Extra payment gives','pills',['Shorter tenure','Lower EMI']],['due','Next interest due date','date']],b:()=>({repay:'emi',due:'',name:'',kind:'Personal loan',amount:'',rate:'',start:todayStr,total:12,emi:'',bal:'',extra:0,lump:0,acct:a0(),pre:'Shorter tenure'})},
+ loan:{t:'Loan',list:'loans',f:[['name','Loan name','text'],['kind','Loan type','pills',['Personal loan','Home loan','Car loan','Gold loan','Education loan','Other']],['repay','How you repay','pills',[['emi','Monthly EMI'],['yearly','Interest once a year']]],['amount','Loan amount ₹','num'],['rate','Interest % a year','num'],['start','First EMI date','date'],['total','Total months','num'],['emi','EMI ₹ (leave empty: calculated)','num'],['acct','Paid from','acct'],['extra','Extra I pay every month ₹','num'],['bal','Owed now ₹ (after a prepayment)','num'],['pre','Extra payment gives','pills',['Shorter tenure','Lower EMI']],['prepay','Can you pay extra on this loan?','pills',[['any','Any time'],['from','From a date'],['no','Not allowed']]],['extraFrom','Extra allowed from','date'],['goldG','Gold pledged for this loan (grams)','num'],['due','Next interest due date','date']],b:()=>({repay:'emi',due:'',prepay:'any',extraFrom:'',goldG:'',name:'',kind:'Personal loan',amount:'',rate:'',start:todayStr,total:12,emi:'',bal:'',extra:0,lump:0,acct:a0(),pre:'Shorter tenure'})},
  card:{t:'Credit card',list:'cards',f:[['name','Card name','text'],['limit','Credit limit ₹','num'],['dueDay','Bill due day each month (empty: days after each spend)','num'],['stmtDay','Bill made on day','num'],['days','Days to pay after a spend','pills',[['45','45 days'],['50','50 days'],['30','30 days']]],['fee','Late fee if missed ₹','num'],['rate','Interest % a year if unpaid','num'],['acct','Paid from','acct']],b:()=>({name:'',limit:'',days:45,fee:500,rate:42,acct:a0()})},
  bill:{t:'Bill or must-pay',list:'needs',f:[['name','Name','text'],['amt','Amount a month ₹','num'],['day','Due day of month (empty: any time)','num'],['cat','Kind','pills',['Bills','Rent','Groceries','Fuel','Education','Other']],['acct','Paid from','acct']],b:()=>({name:'',amt:'',day:'',cat:'Bills',acct:a0()})},
  ins:{t:'Insurance',list:'dues',f:[['name','Company / policy','text'],['kind','Type','pills',INSK],['amt','Premium ₹','num'],['freq','How often','pills',FQI],['next','Next due date','date'],['acct','Paid from','acct']],b:()=>({name:'',kind:'Health',amt:'',freq:'yearly',next:todayStr,acct:a0()})},
@@ -472,31 +617,42 @@ const SH={
  salary:{t:'Salary',one:1,f:[['salary','Monthly salary (in hand) ₹','num'],['payDay','Credited on day','num'],['salAcct','Into account','acct']]},
  gold:{t:'Gold you hold',one:1,f:[['goldG','Grams','num'],['goldP','Today’s price per gram ₹','num']],note:'Gold pledged for a gold loan is still yours: count all of it here.'},
  cash:{t:'Cash in hand',one:1,f:[['cash','How much cash do you have now? ₹','num']],chips:[['− ₹500',-500],['− ₹2,000',-2000],['+ ₹2,000',2000],['Withdrew ₹5,000',5000]]},
- ef:{t:'Emergency fund',one:1,f:[['efAcct','Where is it kept','efacct'],['efBalance','Amount in it now ₹ (if separate)','num'],['efMonthly','I save every month ₹ (empty: plan decides)','num'],['efDay','On day','num']]}
+ ef:{t:'Emergency fund',one:1,f:[['efIs','My emergency fund is','pills',[['gold','My gold'],['sep','Separate savings'],['bank','A bank account']]],['efAcct','Which account','acct'],['efBalance','Amount in it now ₹ (if separate)','num'],['efMonthly','I save every month ₹ (empty: plan decides)','num'],['efDay','On day','num']],note:'If it’s your gold: only gold that isn’t pledged for a loan counts, and there’s no monthly top-up.'},
+ lump:{t:'Big payment',list:'lumps',f:[['amt','Amount ₹','num'],['from','From','pills',['PF','Bond','RD','Savings','Bonus','Other']],['month','Month','month'],['note','Note (optional)','text']],b:()=>({amt:'',from:'PF',month:mk(CY,CM),note:''})},
+ rd:{t:'RD',list:'rds',f:[['name','Name','text'],['monthly','Every month ₹','num'],['rate','Interest % a year','num'],['start','First installment date','date'],['months','For how many months','num'],['acct','Paid from','acct']],b:()=>({name:'RD',monthly:'',rate:'',start:todayStr,months:12,acct:a0()})},
+ pf:{t:'PF (EPF)',one:1,f:[['pfBal','PF balance ₹','num'],['pfAsOf','Balance as of','date'],['pfMonthly','Goes in every month ₹ (you + employer)','num'],['pfRate','Interest % a year','num'],['pfDay','Usually added by day','num'],['pfRate2','New rate % (optional)','num'],['pfRate2From','New rate from','date']],note:'Take the balance from your EPFO passbook. EPFO set 8.25% for 2025-26. When a new rate comes, add it with the date it starts.'}
 };
 let sheet=null;
 function openSheet(kind,id){const c=SH[kind];if(!c)return;let item=null;if(!c.one&&id)item=S[c.list].find(x=>x.id===id);
  const draft=c.one?Object.fromEntries(c.f.map(([k])=>[k,S[k]])):Object.assign({},item||c.b());
  if(kind==='account')draft.cur=item?Math.round(accBal(item)):'';
  if(kind==='bill'&&!+draft.day)draft.day='';
+ if(kind==='pf'){if(!draft.pfAsOf)draft.pfAsOf=todayStr;if(!draft.pfRate)draft.pfRate=8.25;if(!draft.pfDay)draft.pfDay=10}
+ if(kind==='ef'){draft.efIs=efIs();if(draft.efAcct==='sep'||!acc(draft.efAcct))draft.efAcct=a0()}
+ if(kind==='loan'&&!draft.prepay)draft.prepay='any';
  if(['ins','due','income'].includes(kind)&&item)draft.next=item.next||nextDate(item);
+ if(kind==='lump'&&!item)draft.month=mk(CY,CM);
  sheet={kind,id:item?.id,isNew:!c.one&&!item,draft,orig:c.one?null:JSON.stringify(item)};renderSheet();$('#sheetwrap').hidden=false;setTimeout(()=>$('#sheet input')?.focus(),60)}
 function nextDate(it){const st=FREQ[it.freq];let m=+it.month||1;const d=+it.day||1;if(st){let x=new Date(CY,m-1,d);while(x<T0){m+=st;x=new Date(CY,m-1,d)}return ds(x)}return ds(new Date(+it.year||CY,m-1,d))}
 function sheetExtra(kind,draft,c){ let extra='';
+ if(kind==='lump'&&+draft.amt>0&&draft.month){const pool=planPool(),D0=simDebt(pool),keep=S.lumps;S.lumps=[...(S.lumps||[]).filter(x=>x.id!==sheet.id),{id:'draft',amt:+draft.amt,from:draft.from,month:draft.month}];const D1=simDebt(pool),W=pfWarnings().find(w=>w.x.id==='draft');S.lumps=keep;
+  const sooner=D0.end-D1.end;extra=`<div class="banner sal" style="margin:0;font-size:14px"><b class="good" style="font-size:15px">${sooner>0?`Debt-free ${monK(D1.end)}, ${sooner} month${sooner>1?'s':''} sooner`:`Debt-free ${monK(D1.end)}`} · ${inr(Math.max(0,D0.int-D1.int))} less interest</b></div>`+(W?`<div class="banner late" style="margin:0"><b class="bad">Too big for your PF</b><p>PF will have about ${inr(W.before)} then, and about 25% must stay in. You can take about ${inr(W.max)}.</p></div>`:'')}
+ if(kind==='rd'&&+draft.monthly>0&&+draft.months>0){const I=rdInfo(draft);extra=`<div class="banner sal" style="margin:0"><span class="good" style="font-size:13px;font-weight:600">You’ll get at maturity (${sd(ds(I.mat))} ${I.mat.getFullYear()})</span><b style="font-size:26px">${inr(I.matVal)}</b><p>You put in ${inr(+draft.monthly*+draft.months)} · interest ${inr(I.matVal-+draft.monthly*+draft.months)}</p></div>`}
+ if(kind==='pf'&&(+draft.pfBal>0||+draft.pfMonthly>0)){let b=+draft.pfBal||0,a=0;for(let m=1;m<=12;m++){b+=+draft.pfMonthly||0;a+=b*(+draft.pfRate||0)/1200}extra=`<div class="banner sal" style="margin:0"><span class="good" style="font-size:13px;font-weight:600">In 1 year (about)</span><b style="font-size:26px">${inr(b+a)}</b><p>${inr(b)} yours + ${inr(a)} returns</p></div>`}
  if(kind==='cash')extra=`<div class="pills">${c.chips.map(([l,d])=>`<button class="pill" data-chip="${d}">${l}</button>`).join('')}</div><div class="kv" style="background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px"><span class="mute">Net worth after saving</span><b id="sheetnw"></b></div>`;
  if(kind==='gold')extra=`<div class="kv" style="background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px"><span class="mute">Your gold is worth</span><b>${inr((+draft.goldG||0)*(+draft.goldP||0))}</b></div>`;
- if(kind==='loan'&&draft.repay==='yearly'&&+draft.amount)extra=`<div class="soft" style="font-size:14px">Interest about ${inr((+draft.bal>0?+draft.bal:+draft.amount)*(+draft.rate||0)/100)} a year. Anything extra you pay cuts the principal, so next year’s interest is lower.</div>`;
- else if(kind==='loan'&&+draft.amount&&+draft.total)extra=`<div class="soft" style="font-size:14px">EMI ${inr(+draft.emi>0?+draft.emi:autoEmi(draft))} a month · ${draft.start?`last EMI ${sd(ds(new Date(pd(draft.start).getFullYear(),pd(draft.start).getMonth()+(+draft.total)-1,pd(draft.start).getDate())))} ${pd(draft.start).getFullYear()+Math.floor((pd(draft.start).getMonth()+(+draft.total)-1)/12)}`:''}</div>`;
+ if(kind==='loan'&&draft.repay==='yearly'&&+draft.amount)extra+=`<div class="soft" style="font-size:14px">Interest about ${inr((+draft.bal>0?+draft.bal:+draft.amount)*(+draft.rate||0)/100)} a year. Anything extra you pay cuts the principal, so next year’s interest is lower.</div>`;
+ else if(kind==='loan'&&+draft.amount&&+draft.total)extra+=`<div class="soft" style="font-size:14px">EMI ${inr(+draft.emi>0?+draft.emi:autoEmi(draft))} a month · ${draft.start?`last EMI ${sd(ds(new Date(pd(draft.start).getFullYear(),pd(draft.start).getMonth()+(+draft.total)-1,pd(draft.start).getDate())))} ${pd(draft.start).getFullYear()+Math.floor((pd(draft.start).getMonth()+(+draft.total)-1)/12)}`:''}</div>`;
  return extra}
 function updateExtra(){if(!sheet)return;const{kind,draft}=sheet,c=SH[kind],box=$('#sheetextra');if(box)box.innerHTML=sheetExtra(kind,draft,c);if(kind==='loan'){const e=$('#sheet [data-sf="emi"]');if(e)e.placeholder=inr(autoEmi(draft))}if(kind==='cash'){const nw=worth().net-(+S.cash||0)+(+draft.cash||0),e=$('#sheetnw');if(e){e.textContent=inr(nw);e.className=nw>=worth().net?'good':'bad'}}}
 function renderSheet(){const{kind,draft,isNew}=sheet,c=SH[kind];
- const hide=kind==='loan'?(draft.repay==='yearly'?['start','total','emi','pre']:['due']):kind==='card'?(+draft.dueDay?['days']:['stmtDay']):[];
+ const hide=kind==='loan'?[...(draft.repay==='yearly'?['start','total','emi','pre']:['due']),...(draft.prepay==='from'?[]:['extraFrom']),...(draft.kind==='Gold loan'?[]:['goldG'])]:kind==='card'?(+draft.dueDay?['days']:['stmtDay']):kind==='ef'?(draft.efIs==='gold'?['efAcct','efBalance','efMonthly','efDay']:draft.efIs==='sep'?['efAcct']:['efBalance']):kind==='pf'&&!(+draft.pfRate2>0)?[]:[];
  const fld=([k,l,ty,opts])=>{if(hide.includes(k))return'';const v=draft[k]??'';
   if(ty==='pills')return`<div class="fl">${l}<div class="pills">${opts.map(o=>{const[val,lab]=Array.isArray(o)?o:[o,o];return`<button class="pill" aria-pressed="${String(v)===String(val)}" data-sp="${k}" data-v="${esc(val)}">${esc(lab)}</button>`}).join('')}</div></div>`;
   if(ty==='acct')return`<label class="fl">${l}<select data-sf="${k}">${S.accounts.map(a=>`<option value="${esc(a.id)}" ${a.id===v?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>`;
   if(ty==='efacct')return`<label class="fl">${l}<select data-sf="${k}"><option value="sep" ${v==='sep'?'selected':''}>Separate (FD, cash, other)</option>${S.accounts.map(a=>`<option value="${esc(a.id)}" ${a.id===v?'selected':''}>${esc(a.name)} account</option>`).join('')}</select></label>`;
   const big=['cash','cur','value','amount','salary'].includes(k)&&c.f.length<=4;
-  return`<label class="fl ${big?'big':''}">${l}<input data-sf="${k}" type="${ty==='num'?'number':ty==='date'?'date':'text'}" ${ty==='num'?'inputmode="decimal" step="any"':''} value="${esc(v)}" ${kind==='loan'&&k==='emi'?`placeholder="${inr(autoEmi(draft))}"`:''}></label>`};
+  return`<label class="fl ${big?'big':''}">${l}<input data-sf="${k}" type="${ty==='num'?'number':ty==='date'?'date':ty==='month'?'month':'text'}" ${ty==='num'?'inputmode="decimal" step="any"':''} value="${esc(v)}" ${kind==='loan'&&k==='emi'?`placeholder="${inr(autoEmi(draft))}"`:''}></label>`};
  const extra=sheetExtra(kind,draft,c);
  $('#sheet').innerHTML=`<span class="grab"></span><div class="kv" style="align-items:center"><h2 id="sheettitle" style="font-size:21px">${isNew?'Add ':''}${c.t}</h2><button class="back" data-act="closesheet" aria-label="Close" style="width:40px;height:40px">${ICON.x}</button></div>${c.note?`<p class="mute" style="margin:0;font-size:14px">${c.note}</p>`:''}
  ${c.f.map(fld).join('')}<div id="sheetextra" style="display:flex;flex-direction:column;gap:14px">${extra}</div>
@@ -506,7 +662,7 @@ function closeSheet(){$('#sheetwrap').hidden=true;sheet=null}
 function saveSheet(){const{kind,draft,isNew,id}=sheet,c=SH[kind],num=k=>c.f.find(f=>f[0]===k)?.[2]==='num';
  const clean={};Object.keys(draft).forEach(k=>{clean[k]=num(k)?(draft[k]===''||draft[k]==null?'':+draft[k]):draft[k]});
  touched();
- if(c.one){c.f.forEach(([k])=>S[k]=clean[k]);if(kind==='cash')S.cashAt=todayStr;if(kind==='ef'&&S.efAcct!=='sep')S.efBalance=+S.efBalance||0}
+ if(c.one){c.f.forEach(([k])=>S[k]=clean[k]);if(kind==='cash')S.cashAt=todayStr;if(kind==='ef'){if(S.efIs==='sep')S.efAcct='sep';S.efBalance=+S.efBalance||0}}
  else{let it=isNew?{id:uid()}:S[c.list].find(x=>x.id===id);const snapshot=JSON.stringify(S);
   const cur=clean.cur;delete clean.cur;Object.assign(it,clean);
   if(kind==='account'){if(isNew){it.bal0=+cur||0;it.from=todayStr}else if(cur!==''&&cur!=null)it.bal0=(+it.bal0||0)+((+cur||0)-accBal(it))}
@@ -520,7 +676,7 @@ function saveSheet(){const{kind,draft,isNew,id}=sheet,c=SH[kind],num=k=>c.f.find
 function delSheet(){const{kind,id}=sheet,c=SH[kind];if(c.list==='accounts'&&S.accounts.length<2){toast('Keep at least one account');return}const snapshot=JSON.stringify(S);S[c.list]=S[c.list].filter(x=>x.id!==id);closeSheet();save();renderAll();toast('Deleted',()=>{S=fix(JSON.parse(snapshot));save();renderAll()})}
 
 /* ================= render: me ================= */
-const REMD={emi:1,card:1,inv:1,dues:1,sal:1,inc:1,ef:1,late:1,before:1,cardEarly:1,hour:9};
+const REMD={emi:1,card:1,inv:1,pf:1,dues:1,sal:1,inc:1,ef:1,late:1,before:1,cardEarly:1,hour:9};
 const RT=()=>Object.assign({},REMD,S.rem||{});
 const hr=h=>h===12?'12 pm':h>12?(h-12)+' pm':h+' am';
 let openMe=null;
@@ -539,16 +695,16 @@ function renderMe(){
  grp('invest','Investments',`${inr(sum(S.invest.map(i=>i.value)))} worth`,S.invest,i=>li('invest',i,i.name,`${i.kind}${+i.amt?' · '+inr(i.amt)+'/month':''}`,inr(i.value)),'invest')+
  grp('income','Other income',`${S.incomes.length} added`,S.incomes,i=>li('income',i,i.name,`${FQ.find(f=>f[0]===i.freq)?.[1]||''} · next ${sd(nextDate(i))}`,inr(i.amt)),'income')+
  grp('own','Things you own',`Gold ${S.goldG||0} g · cash ${inr(S.cash)}`,[],null,null).replace('<div style="padding:0 12px 12px">',`<div style="padding:0 12px 12px"><div class="list">${S.assets.map(a=>li('asset',a,a.name,a.type,inr(a.value))).join('')}<div class="li"><div class="t"><b>Gold</b><small>${S.goldG||0} g × ${inr(S.goldP)}</small></div><b>${inr((+S.goldG||0)*(+S.goldP||0))}</b><button class="ed" data-sheet="gold" aria-label="Edit gold">${ICON.edit}</button></div><div class="li"><div class="t"><b>Cash in hand</b><small>${S.cashAt?'Updated '+ago(S.cashAt):''}</small></div><b>${inr(S.cash)}</b><button class="ed" data-sheet="cash" aria-label="Edit cash">${ICON.edit}</button></div></div><button class="add" data-sheet="asset">＋ Add land, house, vehicle…</button>`)+
- `<div class="card row" style="margin-bottom:10px;${efBal()<6*N.total?'background:var(--badS);border-color:transparent':'background:var(--goodS);border-color:transparent'}"><div style="flex:1"><b style="font-size:17px" class="${efBal()<6*N.total?'bad':'good'}">${efBal()>=6*N.total?'✓ Emergency fund full':'Emergency fund short by '+inr(6*N.total-efBal())}</b><small style="display:block">${inr(efBal())} of ${inr(6*N.total)} (6 months of must-pays)</small></div><button class="ed" data-sheet="ef" aria-label="Edit emergency fund">${ICON.edit}</button></div>`+
+ `<div class="card row" style="margin-bottom:10px;${efBal()<6*N.total?'background:var(--badS);border-color:transparent':'background:var(--goodS);border-color:transparent'}"><div style="flex:1"><b style="font-size:17px" class="${efBal()<6*N.total?'bad':'good'}">${efBal()>=6*N.total?'✓ Emergency fund full':'Emergency fund short by '+inr(6*N.total-efBal())}</b><small style="display:block">${efIs()==='gold'?`Your free gold: ${inr(efBal())} of ${inr(6*N.total)}${pledgedG()>0?` · ${pledgedG()} g pledged, free when the gold loans close`:''}`:`${inr(efBal())} of ${inr(6*N.total)} (6 months of must-pays)`}</small></div><button class="ed" data-sheet="ef" aria-label="Edit emergency fund">${ICON.edit}</button></div>`+
  `<details class="card" style="padding:0;margin-bottom:10px" ${openMe==='rem'?'open':''} data-me="rem"><summary style="list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:17px;display:block">Reminders</b><small class="mute">${R.before?R.before+' day'+(R.before>1?'s':'')+' before and on the day':'On the day'} · ${hr(+R.hour)}</small></span><span class="mute" style="font-size:22px">›</span></summary><div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:10px">
- ${[['emi','Loan EMIs'],['card','Credit card due dates'],['dues','Bills, insurance & dues'],['inv','SIP & investment debits'],['sal','Salary day: start the budget'],['late','Ask next day if something wasn’t ticked'],['inc','Income expected'],['ef','Emergency fund top-up']].map(([k,l])=>`<label class="row" style="min-height:40px;font-size:15px"><input type="checkbox" data-rem="${k}" ${R[k]?'checked':''} style="width:22px;height:22px;accent-color:var(--ac)">${l}</label>`).join('')}
+ ${[['emi','Loan EMIs'],['card','Credit card due dates'],['dues','Bills, insurance & dues'],['inv','SIP, digital gold, RD debits'],['pf','PF check each month'],['sal','Salary day: start the budget'],['late','Ask next day if something wasn’t ticked'],['inc','Income expected'],['ef','Emergency fund top-up']].map(([k,l])=>`<label class="row" style="min-height:40px;font-size:15px"><input type="checkbox" data-rem="${k}" ${R[k]?'checked':''} style="width:22px;height:22px;accent-color:var(--ac)">${l}</label>`).join('')}
  <div class="two"><label class="fl">Remind me<select data-remv="before">${[[0,'On the day'],[1,'1 day before'],[2,'2 days before'],[3,'3 days before']].map(([v,l])=>`<option value="${v}" ${+R.before===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="fl">At<select data-remv="hour">${[7,8,9,10,12,18,19,20,21].map(v=>`<option value="${v}" ${+R.hour===v?'selected':''}>${hr(v)}</option>`).join('')}</select></label></div>
  <button class="btn ghost" data-act="testnotif">Send a test notification</button><small class="mute" id="remmsg">${NATIVE?'':'Notifications arrive in the Android app.'}</small></div></details>`+
  `<details class="card" style="padding:0;margin-bottom:10px" ${openMe==='data'?'open':''} data-me="data"><summary style="list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:17px;display:block">Settings file (JSON)</b><small class="mute">Import, export, template</small></span><span class="mute" style="font-size:22px">›</span></summary><div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:10px">
  <button class="btn ghost" data-act="export">Export my settings</button><label class="btn ghost" style="cursor:pointer">Import a settings file<input type="file" id="importfile" accept=".json,application/json" hidden></label><button class="btn ghost" data-act="template">Get an empty template</button><button class="btn ghost" data-act="backup">Full backup (with history)</button><small class="mute" id="datamsg">Your data stays on this phone.</small></div></details>`+
  `<details class="card" style="padding:0;margin-bottom:10px" ${openMe==='look'?'open':''} data-me="look"><summary style="list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:17px;display:block">Look & plan</b><small class="mute">Colour · ${RULES[S.rule]?.n}</small></span><span class="mute" style="font-size:22px">›</span></summary><div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px"><div class="pills">${[['orange','#D0805F'],['green','#6F9A68'],['blue','#6189C4'],['teal','#4F9A93'],['purple','#8D74BD'],['rose','#C07A8A']].map(([k,c])=>`<button class="pill" aria-pressed="${(S.accent||'orange')===k}" data-acc="${k}"><i style="display:inline-block;width:14px;height:14px;border-radius:7px;background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div><b style="font-size:14px">Budget plan</b><div class="pills">${Object.entries(RULES).map(([k,r])=>`<button class="pill" aria-pressed="${S.rule===k}" data-rule="${k}">${r.n}</button>`).join('')}</div><small class="mute">${RULES[S.rule]?.d}</small></div></details>`+
  `<div class="two" style="margin-top:6px"><button class="btn ghost" data-act="setup">Setup steps</button><button class="btn ghost" data-act="clear" style="color:var(--bad)">Start fresh</button></div>`;
- $('#ver').textContent='Wallatel · Version 0.2'+(NATIVE?' (Android)':'');
+ $('#ver').textContent='Wallatel · Version 0.3'+(NATIVE?' (Android)':'');
 }
 
 /* ================= setup wizard ================= */
@@ -574,29 +730,37 @@ function renderSetup(){const b=$('#setupbody');
  b.innerHTML=prog+`<h1 style="font-size:27px;margin:0 0 6px">${q}</h1>${sub?`<p class="mute" style="margin:0 0 16px">${sub}</p>`:'<div style="height:10px"></div>'}${body}<div class="two" style="grid-template-columns:1fr 2fr;margin-top:24px"><button class="btn ghost" data-act="wiznext">Skip</button><button class="btn" data-act="wiznext">${step===8?'Finish':'Next: '+['Bank accounts','Loans','Credit cards','Bills','Insurance','Investments','Other income','Gold & cash'][step]}</button></div>`}
 
 /* ================= JSON import / export ================= */
-function toSimple(){const an=id=>accName(id);return{wallatel:'settings',version:'0.2',
+function toSimple(){const an=id=>accName(id),nm=id=>S.loans.find(l=>l.id===id)?.name;return{wallatel:'settings',version:'0.3',
  salary:{amount:+S.salary||0,day:+S.payDay||1,account:an(S.salAcct)},
  accounts:S.accounts.map(a=>({bank:a.name,type:a.type||'Savings',balance:Math.round(accBal(a)),minimum:+a.low||0})),
- loans:S.loans.map(l=>({name:l.name,type:l.kind,amount:+l.amount||0,interest:+l.rate||0,firstEmi:l.start,months:+l.total||0,emi:+l.emi||undefined,account:an(l.acct),extraPerMonth:+l.extra||0,owedNow:+l.bal||undefined,repayment:l.repay==='yearly'?'yearly interest':undefined,interestDue:l.repay==='yearly'?l.due:undefined})),
+ loans:S.loans.map(l=>({name:l.name,type:l.kind,amount:+l.amount||0,interest:+l.rate||0,firstEmi:l.start,months:+l.total||0,emi:+l.emi||undefined,account:an(l.acct),extraPerMonth:+l.extra||0,owedNow:+l.bal||undefined,repayment:l.repay==='yearly'?'yearly interest':undefined,interestDue:l.repay==='yearly'?l.due:undefined,extraAllowed:l.prepay==='from'?'from '+(l.extraFrom||''):l.prepay==='no'?'no':'any',goldGramsPledged:+l.goldG||undefined,paidExtra:preps(l).length?preps(l).map(p=>({date:p.date,amount:p.amt})):undefined})),
+ plan:{method:S.debtStrategy||'avalanche',order:(S.debtOrder||[]).map(nm).filter(Boolean)},
+ bigPayments:(S.lumps||[]).map(b=>({from:b.from,amount:+b.amt||0,month:b.month,note:b.note||undefined})),
+ pf:{balance:+S.pfBal||0,asOf:S.pfAsOf||undefined,monthly:+S.pfMonthly||0,interest:+S.pfRate||8.25,addedByDay:+S.pfDay||10,newInterest:+S.pfRate2||undefined,newInterestFrom:S.pfRate2From||undefined},
+ rds:(S.rds||[]).map(d=>({name:d.name,monthly:+d.monthly||0,interest:+d.rate||0,start:d.start,months:+d.months||0,account:an(d.acct)})),
  cards:S.cards.map(c=>({name:c.name,limit:+c.limit||0,dueDay:+c.dueDay||undefined,statementDay:+c.stmtDay||undefined,daysToPay:+c.days||45,lateFee:+c.fee||0,interest:+c.rate||0,account:an(c.acct)})),
  bills:S.needs.map(n=>({name:n.name,amount:+n.amt||0,day:+n.day||0,kind:n.cat||'Bills'})),
  insurance:S.dues.filter(d=>isIns(d.kind)).map(d=>({company:d.name,type:d.kind,premium:+d.amt||0,frequency:d.freq,nextDue:d.next||nextDate(d),account:an(d.acct)})),
  otherDues:S.dues.filter(d=>!isIns(d.kind)).map(d=>({name:d.name,type:d.kind,amount:+d.amt||0,frequency:d.freq,nextDue:d.next||nextDate(d),account:an(d.acct)})),
  investments:S.invest.map(i=>({name:i.name,type:i.kind,monthly:+i.amt||0,day:+i.day||0,invested:+i.invested||0,value:+i.value||0,account:an(i.acct)})),
  income:S.incomes.map(i=>({name:i.name,amount:+i.amt||0,frequency:i.freq,next:i.next||nextDate(i),account:an(i.acct)})),
- own:{goldGrams:+S.goldG||0,goldPricePerGram:+S.goldP||0,cash:+S.cash||0,emergencyFund:S.efAcct==='sep'?+S.efBalance||0:0,emergencyFundMonthly:+S.efMonthly||0,emergencyFundDay:+S.efDay||5,assets:S.assets.map(a=>({name:a.name,type:a.type,value:+a.value||0}))}}}
+ own:{goldGrams:+S.goldG||0,goldPricePerGram:+S.goldP||0,cash:+S.cash||0,emergencyFundIs:{gold:'my gold',sep:'separate savings',bank:'a bank account'}[efIs()],emergencyFund:efIs()==='sep'?+S.efBalance||0:0,emergencyFundMonthly:+S.efMonthly||0,emergencyFundDay:+S.efDay||5,assets:S.assets.map(a=>({name:a.name,type:a.type,value:+a.value||0}))}}}
 function fromSimple(j){
  const N=EMPTY();N.setupDone=true;const accs=(j.accounts||[]).map(a=>({id:uid(),name:String(a.bank||a.name||'Account'),type:a.type||'Savings',bal0:+a.balance||0,from:todayStr,low:+a.minimum||0}));if(accs.length)N.accounts=accs;
  const find=n=>{if(!n)return N.accounts[0].id;let a=N.accounts.find(x=>x.name.toLowerCase()===String(n).toLowerCase());if(!a){a={id:uid(),name:String(n),type:'Savings',bal0:0,from:todayStr,low:0};N.accounts.push(a)}return a.id};
  const dt=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))?s:todayStr,fr=f=>FREQ[f]!==undefined?f:'yearly',ymd=(o,s)=>{const d=pd(dt(s));o.next=ds(d);o.month=d.getMonth()+1;o.day=d.getDate();o.year=d.getFullYear();return o};
  const s=j.salary||{};N.salary=+s.amount||0;N.payDay=+s.day||1;N.salAcct=find(s.account);
- N.loans=(j.loans||[]).map(l=>({id:uid(),name:String(l.name||'Loan'),kind:l.type||'Personal loan',amount:+l.amount||0,rate:+l.interest||0,start:dt(l.firstEmi),total:+l.months||12,emi:+l.emi||'',bal:+l.owedNow||'',extra:+l.extraPerMonth||0,lump:0,acct:find(l.account),pre:l.type==='Gold loan'?'Lower EMI':'Shorter tenure',repay:/year/i.test(l.repayment||'')?'yearly':'emi',due:/year/i.test(l.repayment||'')?dt(l.interestDue):''}));
+ N.loans=(j.loans||[]).map(l=>({id:uid(),name:String(l.name||'Loan'),kind:l.type||'Personal loan',amount:+l.amount||0,rate:+l.interest||0,start:dt(l.firstEmi),total:+l.months||12,emi:+l.emi||'',bal:+l.owedNow||'',extra:+l.extraPerMonth||0,lump:0,acct:find(l.account),pre:l.type==='Gold loan'?'Lower EMI':'Shorter tenure',repay:/year/i.test(l.repayment||'')?'yearly':'emi',due:/year/i.test(l.repayment||'')?dt(l.interestDue):'',prepay:/^no/i.test(l.extraAllowed||'')?'no':/^from/i.test(l.extraAllowed||'')?'from':'any',extraFrom:(String(l.extraAllowed||'').match(/\d{4}-\d{2}-\d{2}/)||[''])[0],goldG:+l.goldGramsPledged||'',prepaid:(l.paidExtra||[]).map(p=>({link:'import|'+uid(),date:dt(p.date),amt:+p.amount||0}))}));
+ const pl=j.plan||{};N.debtStrategy=['snowball','avalanche','custom'].includes(pl.method)?pl.method:'avalanche';N.debtOrder=(pl.order||[]).map(n=>N.loans.find(l=>l.name.toLowerCase()===String(n).toLowerCase())?.id).filter(Boolean);
+ N.lumps=(j.bigPayments||[]).map(b=>({id:uid(),from:['PF','Bond','RD','Savings','Bonus'].includes(b.from)?b.from:'Other',amt:+b.amount||0,month:/^\d{4}-\d{2}$/.test(String(b.month||''))?b.month:mk(CY,CM),note:b.note||(['PF','Bond','RD','Savings','Bonus'].includes(b.from)?'':String(b.from||''))}));
+ const pf=j.pf||{};N.pfBal=+pf.balance||0;N.pfAsOf=pf.asOf?dt(pf.asOf):todayStr;N.pfMonthly=+pf.monthly||0;N.pfRate=+pf.interest||8.25;N.pfDay=+pf.addedByDay||10;N.pfRate2=+pf.newInterest||'';N.pfRate2From=pf.newInterestFrom?dt(pf.newInterestFrom):'';
+ N.rds=(j.rds||[]).map(d=>({id:uid(),name:String(d.name||'RD'),monthly:+d.monthly||0,rate:+d.interest||0,start:dt(d.start),months:+d.months||12,acct:find(d.account)}));
  N.cards=(j.cards||[]).map(c=>{const k={id:uid(),name:String(c.name||'Card'),limit:+c.limit||'',dueDay:+c.dueDay||'',stmtDay:+c.statementDay||'',days:+c.daysToPay||45,fee:+c.lateFee||500,rate:+c.interest||42,acct:find(c.account)};if(+c.owedNow)N.ccSp.push({id:uid(),card:k.id,date:todayStr,amt:+c.owedNow,due:dt(c.owedDue),note:'Current bill',cat:'Bill'});return k});
  N.needs=(j.bills||[]).map(b=>({id:uid(),name:String(b.name||'Bill'),amt:+b.amount||0,day:+b.day||0,cat:b.kind||'Bills',acct:N.accounts[0].id}));
  N.dues=[...(j.insurance||[]).map(d=>ymd({id:uid(),name:String(d.company||d.name||'Insurance'),kind:INSK.includes(d.type)?d.type:'Other insurance',amt:+d.premium||0,freq:fr(d.frequency),acct:find(d.account)},d.nextDue)),...(j.otherDues||[]).map(d=>ymd({id:uid(),name:String(d.name||'Due'),kind:d.type||'Other',amt:+d.amount||0,freq:fr(d.frequency),acct:find(d.account)},d.nextDue))];
  N.invest=(j.investments||[]).map(i=>({id:uid(),name:String(i.name||'Investment'),kind:i.type||'Other',amt:+i.monthly||0,day:+i.day||7,invested:+i.invested||0,value:+i.value||0,acct:find(i.account)}));
  N.incomes=(j.income||[]).map(i=>ymd({id:uid(),name:String(i.name||'Income'),amt:+i.amount||0,freq:fr(i.frequency||'monthly'),acct:find(i.account)},i.next));
- const o=j.own||{};N.goldG=+o.goldGrams||0;N.goldP=+o.goldPricePerGram||0;N.cash=+o.cash||0;N.cashAt=todayStr;if(+o.emergencyFund){N.efAcct='sep';N.efBalance=+o.emergencyFund}if(+o.emergencyFundMonthly){N.efMonthly=+o.emergencyFundMonthly;N.efDay=+o.emergencyFundDay||5}N.assets=(o.assets||[]).map(a=>({id:uid(),name:String(a.name||'Asset'),type:a.type||'Other',value:+a.value||0}));
+ const o=j.own||{};N.goldG=+o.goldGrams||0;N.goldP=+o.goldPricePerGram||0;N.cash=+o.cash||0;N.cashAt=todayStr;if(+o.emergencyFund){N.efAcct='sep';N.efBalance=+o.emergencyFund}if(+o.emergencyFundMonthly){N.efMonthly=+o.emergencyFundMonthly;N.efDay=+o.emergencyFundDay||5}const ei=String(o.emergencyFundIs||'').toLowerCase();if(ei){N.efIs=/gold/.test(ei)?'gold':/bank|account/.test(ei)?'bank':'sep';if(N.efIs==='gold'){N.efMonthly=''}}N.assets=(o.assets||[]).map(a=>({id:uid(),name:String(a.name||'Asset'),type:a.type||'Other',value:+a.value||0}));
  N.rem=S.rem;N.accent=S.accent;return N}
 function importJSON(text){let j;try{j=JSON.parse(text)}catch(e){return'That file isn’t valid JSON.'}
  const snap=JSON.stringify(S);
@@ -609,19 +773,23 @@ function importJSON(text){let j;try{j=JSON.parse(text)}catch(e){return'That file
 async function saveText(name,text,mime){if(NATIVE){return window.AndroidBridge.saveFile(name,text,mime)?'Saved to Downloads: '+name:'Couldn’t save the file.'}
  try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename:name,data:text});return'Saved: '+name}}catch(e){}
  try{await navigator.clipboard.writeText(text);return'Copied to clipboard. Paste it into a file named '+name}catch(e){return'Couldn’t save here.'}}
-const TEMPLATE={wallatel:'settings',version:'0.2',salary:{amount:0,day:1,account:'SBI'},accounts:[{bank:'SBI',type:'Salary',balance:0,minimum:0}],loans:[{name:'Personal loan',type:'Personal loan',amount:0,interest:0,firstEmi:'2026-01-05',months:36,account:'SBI'}],cards:[{name:'HDFC card',limit:0,daysToPay:45,lateFee:500,interest:42,account:'SBI'}],bills:[{name:'Electricity',amount:0,day:2,kind:'Bills'},{name:'Cash for groceries',amount:0,day:0,kind:'Groceries'}],insurance:[{company:'',type:'Health',premium:0,frequency:'yearly',nextDue:'2027-03-20',account:'SBI'}],otherDues:[],investments:[{name:'',type:'Mutual fund SIP',monthly:0,day:7,invested:0,value:0,account:'SBI'}],income:[{name:'',amount:0,frequency:'monthly',next:'2027-02-01',account:'SBI'}],own:{goldGrams:0,goldPricePerGram:0,cash:0,emergencyFund:0,assets:[{name:'Land',type:'Land',value:0}]}};
+const TEMPLATE={wallatel:'settings',version:'0.3',plan:{method:'snowball',order:[]},bigPayments:[{from:'PF',amount:0,month:'2027-03'}],pf:{balance:0,asOf:'2027-01-01',monthly:0,interest:8.25,addedByDay:10},rds:[{name:'RD',monthly:0,interest:0,start:'2027-01-10',months:24,account:'SBI'}],salary:{amount:0,day:1,account:'SBI'},accounts:[{bank:'SBI',type:'Salary',balance:0,minimum:0}],loans:[{name:'Personal loan',type:'Personal loan',amount:0,interest:0,firstEmi:'2026-01-05',months:36,account:'SBI'}],cards:[{name:'HDFC card',limit:0,daysToPay:45,lateFee:500,interest:42,account:'SBI'}],bills:[{name:'Electricity',amount:0,day:2,kind:'Bills'},{name:'Cash for groceries',amount:0,day:0,kind:'Groceries'}],insurance:[{company:'',type:'Health',premium:0,frequency:'yearly',nextDue:'2027-03-20',account:'SBI'}],otherDues:[],investments:[{name:'',type:'Mutual fund SIP',monthly:0,day:7,invested:0,value:0,account:'SBI'}],income:[{name:'',amount:0,frequency:'monthly',next:'2027-02-01',account:'SBI'}],own:{goldGrams:0,goldPricePerGram:0,cash:0,emergencyFund:0,assets:[{name:'Land',type:'Land',value:0}]}};
 
 /* ================= notifications (Android app) ================= */
-function remType(e){return{sal:'sal',inc:'inc',emi:'emi',extra:'emi',card:'card',inv:'inv',ef:'ef',ins:'dues',bill:'dues',ess:null}[e.type]}
+function remType(e){return{sal:'sal',inc:'inc',emi:'emi',extra:'emi',lump:'emi',keep:null,card:'card',inv:'inv',rd:'inv',ef:'ef',ins:'dues',bill:'dues',ess:null}[e.type]}
 function buildReminders(){
  if(S.sample||!S.setupDone)return[];const R=RT(),out=[],nowMs=Date.now(),h=+R.hour||9,bf=+R.before||0,at=(d,days,hh,mm)=>{const x=pd(d);return new Date(x.getFullYear(),x.getMonth(),x.getDate()-days,hh,mm||0,0).getTime()},when=n=>n===0?'today':n===1?'tomorrow':`in ${n} days`;
  for(let k=0;k<3;k++){const d=new Date(CY,CM-1+k,1),y=d.getFullYear(),m=d.getMonth()+1;
   events(y,m).forEach(e=>{const ty=remType(e);if(!ty||!e.day||isPaid(y,m,e.id))return;const amt=inr(e.a);
    if(ty==='sal'){if(R.sal&&!S.started[mk(y,m)])out.push({open:'start',at:at(e.date,0,h),title:`Salary day: got your ${amt}?`,body:`Open Wallatel to start ${MN[m-1]}’s budget. EMIs and bills come first.`});return}
    if(ty==='inc'){if(R.inc)out.push({at:at(e.date,0,h),title:`Money expected today: ${e.t}`,body:`${amt} ${e.sub}. Tick it when it arrives.`});return}
-   if(R[ty]){const days=new Set([0]);if(bf)days.add(bf);if(ty==='card'&&R.cardEarly)days.add(3);if(e.type==='ins'||/ interest$/.test(e.t))days.add(7);
-    days.forEach(n=>out.push({open:ty==='card'?'card':'checklist',at:at(e.date,n,h),title:`${e.type==='card'?'Card payment':/ interest$/.test(e.t)?'Due':ty==='emi'?'EMI':ty==='inv'?'SIP debit':'Due'} ${when(n)}: ${e.t.replace(/ (EMI|payment)$/,'')}`,body:`${amt} · ${e.sub||''}${n===0?'. Tick it in Wallatel once it’s paid.':''}`}))}
+   if(R[ty]){const short=n=>{if(!e.acct||k>0||n<1)return'';const a=acc(e.acct);if(!a)return'';const need=sum(events(y,m).filter(z=>z.acct===e.acct&&!z.in&&z.date===e.date&&!isPaid(y,m,z.id)).map(z=>z.a)),have=accBal(a);return have<need?` · ${a.name} has ${inr(have)} now, add ${inr(need-have)}`:''};
+    const days=new Set([0]);if(bf)days.add(bf);if(ty==='card'&&R.cardEarly)days.add(3);if(e.type==='ins'||/ interest$/.test(e.t))days.add(7);
+    days.forEach(n=>out.push({open:ty==='card'?'card':'checklist',at:at(e.date,n,h),title:`${e.type==='card'?'Card payment':/ interest$/.test(e.t)?'Due':e.type==='lump'?'Big payment':e.type==='extra'?'Extra payment':ty==='emi'?'EMI':e.type==='rd'?'RD installment':e.kind==='Digital gold'?'Digital gold':ty==='inv'?'SIP debit':'Due'} ${when(n)}: ${e.t.replace(/ (EMI|payment|installment)$/,'')}`,body:[amt,e.sub,short(n).replace(/^ · /,''),e.cash&&n>=1?'Withdraw the cash today':''].filter(Boolean).join(' · ')+(n===0?'. Tick it in Wallatel once it’s paid.':'')}))}
    if(R.late&&['emi','card','dues'].includes(ty))out.push({open:ty==='card'?'card':'checklist',at:at(e.date,-1,19),title:`Paid ${e.t.replace(/ payment$/,'')}?`,body:`${amt} was due yesterday. Open Wallatel and tick it, or pay it today.`})})}
+ if(R.pf&&+S.pfMonthly>0)for(let k=0;k<3;k++){const d=new Date(CY,CM-1+k,1),y=d.getFullYear(),m=d.getMonth()+1,key=mk(y,m);if(pfMonthOk(key))continue;const dd=Math.min(+S.pfDay||10,28);
+  out.push({open:'grow',at:new Date(y,m-1,dd,h,0,0).getTime(),title:`PF check: was ${inr(S.pfMonthly)} added for ${MN[m-1]}?`,body:'Check the EPFO app or passbook, then tap Yes, added in Wallatel.'});
+  out.push({open:'grow',at:new Date(y,m-1,15,h,0,0).getTime(),title:`PF check again: ${MN[m-1]}’s ${inr(S.pfMonthly)}`,body:'Still not added? Check with your employer’s HR or payroll.'})}
  return out.filter(r=>r.at>nowMs).sort((a,b)=>a.at-b.at).slice(0,180)}
 let nt=0;function syncNative(){if(!NATIVE)return;clearTimeout(nt);nt=setTimeout(()=>{try{window.AndroidBridge.setReminders(JSON.stringify(buildReminders()))}catch(e){}},800)}
 
@@ -629,13 +797,13 @@ function seedSample(){const p=new Date(CY,CM-2,1),py=p.getFullYear(),pm=p.getMon
  const ck=mk(CY,CM);S.paid[ck]={};events(CY,CM).forEach(e=>{if(!e.in&&e.day&&e.date<todayStr&&e.t!=='Electricity')S.paid[ck][e.id]=1})}
 
 /* ================= routing & events ================= */
-const VIEWS=['home','start','checklist','wealth','loans','card','goals','summary','me','setup'];
+const VIEWS=['home','start','checklist','wealth','loans','card','goals','plan','lumps','grow','summary','me','setup'];
 function route(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';if(!S.setupDone&&v!=='setup'&&!S.sample){v='setup'}
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.t.split(' ').includes(v)));
  $('#tabs').hidden=v==='setup';$('#banner').hidden=!['home','checklist'].includes(v);
  renderView(v)}
-function renderView(v){({home:renderHome,start:renderStart,checklist:renderChecklist,wealth:renderWealth,loans:renderLoans,card:renderCard,goals:renderGoals,summary:renderSummary,me:renderMe,setup:renderSetup})[v]?.()}
+function renderView(v){({plan:renderPlan,lumps:renderLumps,grow:renderGrow,home:renderHome,start:renderStart,checklist:renderChecklist,wealth:renderWealth,loans:renderLoans,card:renderCard,goals:renderGoals,summary:renderSummary,me:renderMe,setup:renderSetup})[v]?.()}
 function renderAll(){document.documentElement.dataset.ac=S.accent||'orange';renderBanner();const v=(location.hash||'#home').slice(1);route()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 let undoFn=null,tt=0;
@@ -646,14 +814,17 @@ document.addEventListener('click',async e=>{
  const t=e.target.closest('button,[data-sheet]');if(!t)return;const d=t.dataset;
  if(t.id==='undo'){undoFn?.();undoFn=null;$('#toast').classList.remove('on');return}
  if(d.sheet){e.preventDefault();openSheet(d.sheet,d.id);return}
- if(d.go){if(d.open)openMe=d.open;location.hash=d.go;return}
- if(d.ck){const ev=CL.find(x=>x.id===d.ck);if(!ev)return;touched();const on=!isPaid(CY,CM,ev.id);setPaid(ev,on);save();renderAll();if(on)toast(`${ev.t}: done`,()=>{setPaid(ev,false);save();renderAll()});return}
+ if(d.go){if(d.open)openMe=d.open;if(d.grow)growTab=d.grow;if(location.hash===d.go)renderAll();location.hash=d.go;return}
+ if(d.ck){const ev=CL.find(x=>x.id===d.ck);if(!ev)return;touched();const on=!isPaid(CY,CM,ev.id);justClosed=null;setPaid(ev,on);save();renderAll();const jc=justClosed&&S.loans.find(l=>l.id===justClosed);if(on)toast(jc?`🎉 ${jc.name} is closed!`:`${ev.t}: done`,()=>{setPaid(ev,false);save();renderAll()});return}
  if(d.sp){sheet.draft[d.sp]=d.v;renderSheet();return}
  if(d.chip){sheet.draft.cash=Math.max(0,(+sheet.draft.cash||0)+(+d.chip));renderSheet();return}
  if(d.spcat){spCat=d.spcat;renderCard();return}
  if(d.spadd){const c=S.cards.find(x=>x.id===d.spadd),inp=document.getElementById('sp-amt-'+d.spadd),amt=Math.abs(+inp.value||0);if(!amt){inp.focus();return}touched();const due=cardDue(c,todayStr);S.ccSp.push({id:uid(),card:c.id,date:todayStr,amt,due,note:spCat,cat:spCat});save();renderAll();toast(`${inr(amt)} added to ${c.name} · pay by ${sd(due)}`);return}
  if(d.sppay){const x=S.ccSp.find(y=>y.id===d.sppay);if(!x)return;const dd=pd(x.due),y=dd.getFullYear(),m=dd.getMonth()+1,ev=events(y,m).find(z=>z.id==='s'+x.id);if(ev){touched();setPaid(ev,!spPaid(x));save();renderAll()}return}
  if(d.spdel){const i=S.ccSp.findIndex(y=>y.id===d.spdel);if(i<0)return;const[x]=S.ccSp.splice(i,1);save();renderAll();toast('Spend removed',()=>{S.ccSp.push(x);save();renderAll()});return}
+ if(d.strat){S.debtStrategy=d.strat;syncOrder();save();renderAll();return}
+ if(d.mv){syncOrder();const O=S.debtOrder,i=O.indexOf(d.mv),j=i+(+d.dir);if(i<0||j<0||j>=O.length)return;[O[i],O[j]]=[O[j],O[i]];save();renderAll();return}
+ if(d.grow&&!d.go){growTab=d.grow;renderGrow();return}
  if(d.gt){S.goal={...S.goal,type:d.gt,opt:d.gt==='debt'?2:1,custom:''};save();renderGoals();return}
  if(d.gopt!==undefined){S.goal.opt=+d.gopt;S.goal.custom='';save();renderGoals();return}
  if(d.acc){S.accent=d.acc;save();renderAll();return}
@@ -664,6 +835,8 @@ document.addEventListener('click',async e=>{
  if(a==='savesheet')return saveSheet();
  if(a==='delsheet')return delSheet();
  if(a==='startbudget'){S.started[mk(CY,CM)]=1;touched();save();location.hash='#checklist';renderAll();toast(`${MN[CM-1]}’s budget started`);return}
+ if(a==='pfyes'){const k=mk(CY,CM);S.pfOk[k]=1;delete S.pfNo[k];touched();save();renderAll();toast(`PF: ${MN[CM-1]}’s ${inr(S.pfMonthly)} added`,()=>{delete S.pfOk[k];save();renderAll()});return}
+ if(a==='pfno'){S.pfNo[mk(CY,CM)]=todayStr;save();renderAll();toast(T0.getDate()<15?'We’ll ask again on the 15th':'We’ll ask again tomorrow');return}
  if(a==='notyet'){S.started[mk(CY,CM)+'-snooze']=todayStr;$('#banner').innerHTML='';toast('We’ll ask again tomorrow');return}
  if(a==='plan'){openMe='look';location.hash='#me';return}
  if(a==='goalplan'){const g=S.goal,cfg=goalCfg(),x=+g.custom||cfg.opts[Math.min(g.opt??2,cfg.opts.length-1)];const snap=JSON.stringify(S);
@@ -699,6 +872,7 @@ $('#sheetwrap').addEventListener('click',e=>{if(e.target.id==='sheetwrap')closeS
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
 $('#w-refresh').addEventListener('click',()=>{renderWealth();$('#w-upd').textContent='Updated now';toast('Totals refreshed')});
 
+window.__wallatel={get S(){return S},ls,isPaid,mk,save,renderAll,toSimple,importJSON,get CL(){return CL},CY,CM};
 /* ================= boot ================= */
 function start(d){if(d&&d.state)S=fix(d.state);renderAll();syncNative()}
 window.claude?.hot?.snapshot?.(()=>({state:S}));
